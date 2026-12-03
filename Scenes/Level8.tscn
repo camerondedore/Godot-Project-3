@@ -591,6 +591,9 @@ shape = SubResource("ConcavePolygonShape3D_itxe5")
 [node name="PropTreeBigBase" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=675283312 instance=ExtResource("23_yg53b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 4.5)
 
+[node name="PropTreeBigBase2" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=752875241 instance=ExtResource("23_yg53b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -33, -224.5)
+
 [node name="BlackberryBushes" type="Node3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps" unique_id=1774782100]
 
 [node name="PropBlackberryBushOld" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/BlackberryBushes" unique_id=636059698 instance=ExtResource("23_g50o7")]
