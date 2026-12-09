@@ -288,6 +288,9 @@ surface_material_override/1 = ExtResource("20_qeyec")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees/TmpBigTreeElevator2" unique_id=545609122]
 shape = SubResource("ConcavePolygonShape3D_itxe5")
 
+[node name="PropTreeBigBase2" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=752875241 instance=ExtResource("23_yg53b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1368684e-13, -53, -236.45)
+
 [node name="TmpBigTree" type="StaticBody3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=1197760797]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -30, -236.45)
 metadata/_edit_group_ = true
@@ -590,9 +593,6 @@ shape = SubResource("ConcavePolygonShape3D_itxe5")
 
 [node name="PropTreeBigBase" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=675283312 instance=ExtResource("23_yg53b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 4.5)
-
-[node name="PropTreeBigBase2" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=752875241 instance=ExtResource("23_yg53b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6062355, -33, -381.10416)
 
 [node name="BlackberryBushes" type="Node3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps" unique_id=1774782100]
 
