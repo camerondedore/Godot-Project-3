@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bycycisv53o66"]
+[gd_scene format=3 uid="uid://bycycisv53o66"]
 
 [ext_resource type="Script" uid="uid://c1k3qvcw0fkn6" path="res://C#/State Machine/StateMachineQueuePopper.cs" id="1_4luc3"]
 [ext_resource type="Script" uid="uid://citk6gakpeieb" path="res://C#/Common/GlobalCamera.cs" id="1_w865n"]
@@ -16,37 +16,38 @@
 [ext_resource type="Theme" uid="uid://dwdr2qmyewjs7" path="res://UI/PlayerHudTheme.tres" id="14_ykato"]
 [ext_resource type="Script" uid="uid://c43osx2bwmma" path="res://C#/ScreenSettingsLoader.cs" id="16_f50a2"]
 
-[node name="GlobalCamera" type="Camera3D"]
+[node name="GlobalCamera" type="Camera3D" unique_id=402307854]
+cull_mask = 1048447
 fov = 80.0
 script = ExtResource("1_w865n")
 
-[node name="EngineTime" type="Node" parent="."]
+[node name="EngineTime" type="Node" parent="." unique_id=1872476940]
 script = ExtResource("2_pyw1p")
 
-[node name="EngineGravity" type="Node" parent="."]
+[node name="EngineGravity" type="Node" parent="." unique_id=819650002]
 script = ExtResource("6_mfr8q")
 
-[node name="GlobalRandom" type="Node" parent="."]
+[node name="GlobalRandom" type="Node" parent="." unique_id=1535162499]
 script = ExtResource("4_apx2b")
 
-[node name="WorldData" type="Node" parent="."]
+[node name="WorldData" type="Node" parent="." unique_id=1672805262]
 script = ExtResource("5_fnxei")
 
-[node name="GameSettings" type="Node" parent="."]
+[node name="GameSettings" type="Node" parent="." unique_id=871676137]
 script = ExtResource("6_rcfh6")
 
-[node name="StateMachineQueuePopper" type="Node" parent="."]
+[node name="StateMachineQueuePopper" type="Node" parent="." unique_id=1641451147]
 script = ExtResource("1_4luc3")
 
-[node name="PlayerInput" type="Node" parent="."]
+[node name="PlayerInput" type="Node" parent="." unique_id=297320548]
 process_mode = 3
 script = ExtResource("4_qu5pn")
 
-[node name="Pause" type="Node" parent="."]
+[node name="Pause" type="Node" parent="." unique_id=467501281]
 process_mode = 3
 script = ExtResource("5_mk66s")
 
-[node name="PauseMenuCanvas" type="CanvasLayer" parent="." node_paths=PackedStringArray("menuContainer", "resumeButton", "lastCheckpointButton", "settingsButton", "quitMenuButton", "quitButton", "settingsBackButton", "menuButtonsContainer", "settingsContainer")]
+[node name="PauseMenuCanvas" type="CanvasLayer" parent="." unique_id=1388538692 node_paths=PackedStringArray("menuContainer", "resumeButton", "lastCheckpointButton", "settingsButton", "quitMenuButton", "quitButton", "settingsBackButton", "menuButtonsContainer", "settingsContainer")]
 process_mode = 3
 layer = 100
 script = ExtResource("7_ogfvn")
@@ -61,7 +62,7 @@ menuButtonsContainer = NodePath("PauseMenu/MenuButtons")
 settingsContainer = NodePath("PauseMenu/MenuSettings")
 menuLevel = "MainMenu"
 
-[node name="PauseMenu" type="Control" parent="PauseMenuCanvas"]
+[node name="PauseMenu" type="Control" parent="PauseMenuCanvas" unique_id=244150815]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,7 +71,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="PauseMenuCanvas/PauseMenu"]
+[node name="Title" type="Label" parent="PauseMenuCanvas/PauseMenu" unique_id=1142115401]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -86,7 +87,7 @@ text = "Pause Menu"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="MenuButtons" type="Control" parent="PauseMenuCanvas/PauseMenu"]
+[node name="MenuButtons" type="Control" parent="PauseMenuCanvas/PauseMenu" unique_id=675185947]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,7 +96,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Background" type="ColorRect" parent="PauseMenuCanvas/PauseMenu/MenuButtons"]
+[node name="Background" type="ColorRect" parent="PauseMenuCanvas/PauseMenu/MenuButtons" unique_id=1920413015]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -110,7 +111,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.25098)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuCanvas/PauseMenu/MenuButtons"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuCanvas/PauseMenu/MenuButtons" unique_id=974161423]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -124,51 +125,51 @@ offset_bottom = 85.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ResumeButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=296347627]
 layout_mode = 2
 text = "Resume"
 
-[node name="Spacer" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="Spacer" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=233886184]
 layout_mode = 2
 
-[node name="LastCheckpointButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="LastCheckpointButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=1504979196]
 layout_mode = 2
 text = "  Load Last Checkpoint  "
 
-[node name="Spacer2" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="Spacer2" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=987189775]
 layout_mode = 2
 
-[node name="SettingsButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="SettingsButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=1238020998]
 layout_mode = 2
 text = "Settings
 "
 
-[node name="Spacer3" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="Spacer3" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=993083313]
 layout_mode = 2
 
-[node name="QuitToMenuButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="QuitToMenuButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=489384908]
 layout_mode = 2
 text = "Quit To Main Menu"
 
-[node name="Spacer4" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="Spacer4" type="Label" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=255516936]
 layout_mode = 2
 
-[node name="QuitButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="PauseMenuCanvas/PauseMenu/MenuButtons/VBoxContainer" unique_id=662828193]
 layout_mode = 2
 text = "Quit To Desktop"
 
-[node name="MenuSettings" parent="PauseMenuCanvas/PauseMenu" instance=ExtResource("12_yymn3")]
+[node name="MenuSettings" parent="PauseMenuCanvas/PauseMenu" unique_id=44704902 instance=ExtResource("12_yymn3")]
 visible = false
 layout_mode = 1
 
-[node name="FpsOverlayCanvas" parent="." instance=ExtResource("13_yymn3")]
+[node name="FpsOverlayCanvas" parent="." unique_id=27903370 instance=ExtResource("13_yymn3")]
 
-[node name="LodManager" type="Node" parent="."]
+[node name="LodManager" type="Node" parent="." unique_id=2078620815]
 process_mode = 3
 script = ExtResource("8_ugcwb")
 objectsPerTick = 20
 
-[node name="ScreenSettingsLoader" type="Node" parent="."]
+[node name="ScreenSettingsLoader" type="Node" parent="." unique_id=1022222460]
 process_mode = 3
 script = ExtResource("16_f50a2")
 

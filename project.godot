@@ -24,7 +24,7 @@ config/icon="res://icon.svg"
 
 [audio]
 
-buses/default_bus_layout="res://Audio/audio-bus-layout.tres"
+buses/default_bus_layout="uid://b4mhmli3pkrf7"
 
 [display]
 
@@ -116,6 +116,7 @@ player-tab={
 3d_render/layer_5="Sign"
 3d_render/layer_6="Pickups"
 3d_render/layer_7="FX"
+3d_render/layer_8="OccluderOnly"
 3d_physics/layer_1="Default"
 3d_physics/layer_2="Characters"
 3d_physics/layer_3="Pickups"
