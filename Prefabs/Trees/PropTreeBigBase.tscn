@@ -12,7 +12,6 @@ data = PackedVector3Array(0, 0, -6.9614997, 2.2417998, 0.6645, -4.664, -0.070099
 [node name="PropTreeBigBase" type="StaticBody3D" unique_id=675283312]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=240441775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11644077, 0.03114891, -0.08300209)
 layers = 2
 gi_mode = 2
 mesh = ExtResource("1_bq8ln")
@@ -21,12 +20,10 @@ surface_material_override/1 = ExtResource("3_4yws7")
 surface_material_override/2 = ExtResource("4_difxy")
 
 [node name="OccluderColliderMesh" type="MeshInstance3D" parent="." unique_id=308375014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11644077, 0.03114891, -0.08300209)
 layers = 128
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("5_y5ow8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=302274040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11644077, 0.03114891, -0.08300209)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=354625982]
 shape = SubResource("ConcavePolygonShape3D_y5ow8")

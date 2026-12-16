@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ct7wa8dnqglhc"]
+
+[ext_resource type="ArrayMesh" uid="uid://c5gtkc7xgivb3" path="res://Models/prop-tree-big-base-lod.res" id="1_joscu"]
+[ext_resource type="Material" uid="uid://dfp3spg6l7ajj" path="res://Materials/Trees/PropTreeBigBaseLod.tres" id="2_82wpi"]
+
+[node name="PropTreeBigBaseLod" type="MeshInstance3D" unique_id=809338477]
+layers = 2
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("1_joscu")
+surface_material_override/0 = ExtResource("2_82wpi")

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dfp3spg6l7ajj"]
+
+[ext_resource type="Texture2D" uid="uid://hbsrmvn56wmq" path="res://Textures/lod-tree-big-fir.png" id="1_n10um"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_n10um")
+metallic_specular = 0.0
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+disable_receive_shadows = true

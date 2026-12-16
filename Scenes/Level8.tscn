@@ -76,6 +76,7 @@
 [ext_resource type="PackedScene" uid="uid://cmuma8xgq3ktm" path="res://Prefabs/Checkpoint.tscn" id="54_jgaiq"]
 [ext_resource type="Script" uid="uid://m234wejhoapj" path="res://C#/CameraStop.cs" id="54_ugjui"]
 [ext_resource type="PackedScene" uid="uid://ci5w021qks137" path="res://Prefabs/Characters/MobWasp.tscn" id="58_v1gys"]
+[ext_resource type="PackedScene" uid="uid://ct7wa8dnqglhc" path="res://Prefabs/Trees/PropTreeBigBaseLod.tscn" id="63_r74ty"]
 [ext_resource type="PackedScene" uid="uid://dspck6geca6os" path="res://Prefabs/Characters/MobChampionRat.tscn" id="64_kkpm4"]
 [ext_resource type="Script" uid="uid://bj17e2curnud8" path="res://C#/Common/TriggerHealth.cs" id="65_87r2t"]
 [ext_resource type="PackedScene" uid="uid://b7ob4girwag6g" path="res://Prefabs/Player Bow Targets/PropBlock2m.tscn" id="66_v2755"]
@@ -443,9 +444,6 @@ transform = Transform3D(0.9999999, 0, -2.1316282e-14, 0, 1, 0, 2.1316282e-14, 0,
 
 [node name="PropTreeBigBase18" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=2029704299 instance=ExtResource("23_yg53b")]
 transform = Transform3D(0.9999999, 0, -2.1316282e-14, 0, 1, 0, 2.1316282e-14, 0, 0.9999999, 84.61261, -55.5, -374.19815)
-
-[node name="PropTreeBigBase19" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=1412256984 instance=ExtResource("23_yg53b")]
-transform = Transform3D(0.9999999, 0, -2.1316282e-14, 0, 1, 0, 2.1316282e-14, 0, 0.9999999, -40.544563, -55.5, -417.02972)
 
 [node name="PropTreeBigBase20" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=1274030224 instance=ExtResource("23_yg53b")]
 transform = Transform3D(0.9999999, 0, -2.1316282e-14, 0, 1, 0, 2.1316282e-14, 0, 0.9999999, 87.11572, -55.5, -465.14566)
@@ -1468,6 +1466,23 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.5
 [node name="PickupSanicle" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Containers/PropChest" unique_id=2039527098 instance=ExtResource("52_e2sh7")]
 
 [node name="Props" type="Node3D" parent="Map/OccluderInstance3D" unique_id=1843104584]
+
+[node name="Trees" type="Node3D" parent="Map/OccluderInstance3D/Props" unique_id=1091404907]
+
+[node name="PropTreeBigBaseLod" parent="Map/OccluderInstance3D/Props/Trees" unique_id=809338477 instance=ExtResource("63_r74ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.59581, -33.5, -254.8941)
+
+[node name="PropTreeBigBaseLod2" parent="Map/OccluderInstance3D/Props/Trees" unique_id=1169553837 instance=ExtResource("63_r74ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.04874, -33.5, -323.3855)
+
+[node name="PropTreeBigBaseLod3" parent="Map/OccluderInstance3D/Props/Trees" unique_id=1991089646 instance=ExtResource("63_r74ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.2139, -33.5, -386.93866)
+
+[node name="PropTreeBigBaseLod4" parent="Map/OccluderInstance3D/Props/Trees" unique_id=809384550 instance=ExtResource("63_r74ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.34376, -33.5, -451.47974)
+
+[node name="PropTreeBigBaseLod5" parent="Map/OccluderInstance3D/Props/Trees" unique_id=1447366301 instance=ExtResource("63_r74ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.749647, -33.5, -412.68683)
 
 [node name="Cinematics" type="Node3D" parent="Map" unique_id=950889985]
 
