@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://b2nm06r5cea5p" path="res://Prefabs/Trees/PropTreeBigBase.tscn" id="23_yg53b"]
 [ext_resource type="PackedScene" uid="uid://77mhee3d46dt" path="res://Prefabs/Plants/PropBlackberryBush.tscn" id="24_61hut"]
 [ext_resource type="ArrayMesh" uid="uid://ckkpp2tgjl6un" path="res://Models/tmp-big-tree-platform.res" id="25_kd3fr"]
+[ext_resource type="PackedScene" uid="uid://kdnin5ndg6p8" path="res://Prefabs/Trees/PropTreeBigLarge.tscn" id="25_kkibe"]
 [ext_resource type="PackedScene" uid="uid://bxprairtttsan" path="res://Prefabs/Trees/PropTreeBigExit.tscn" id="25_uc0g1"]
 [ext_resource type="Script" uid="uid://dg2remqmickpr" path="res://C#/Common/TriggerArea.cs" id="25_ybjrb"]
 [ext_resource type="PackedScene" uid="uid://d27rgxvexi54w" path="res://Prefabs/Doors/PortcullisFrameOld.tscn" id="26_kovad"]
@@ -308,6 +309,9 @@ surface_material_override/1 = ExtResource("21_iin34")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees/TmpBigTree" unique_id=1962732862]
 shape = SubResource("ConcavePolygonShape3D_2sjx2")
+
+[node name="PropTreeBigLarge" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees/TmpBigTree" unique_id=1248934201 instance=ExtResource("25_kkibe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 
 [node name="PropTreeBigBase3" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Trees" unique_id=675283312 instance=ExtResource("23_yg53b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -33, -256.45)
