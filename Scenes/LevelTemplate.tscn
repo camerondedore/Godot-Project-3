@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://pb43s4cr3c7g"]
+[gd_scene format=3 uid="uid://pb43s4cr3c7g"]
 
 [ext_resource type="PackedScene" uid="uid://bycycisv53o66" path="res://Prefabs/GlobalCamera.tscn" id="1_2cecp"]
 [ext_resource type="PackedScene" uid="uid://oycdur3x5ghh" path="res://Prefabs/LevelChange.tscn" id="2_foh2a"]
@@ -7,46 +7,46 @@
 [ext_resource type="PackedScene" uid="uid://bs7ws21ex6nl7" path="res://Prefabs/DialogueUi.tscn" id="4_2k1lg"]
 [ext_resource type="PackedScene" uid="uid://cth53i8qsxlqy" path="res://Prefabs/Characters/PlayerCharacter.tscn" id="5_cww2u"]
 
-[node name="LevelTemplate" type="Node3D"]
+[node name="LevelTemplate" type="Node3D" unique_id=753137409]
 
-[node name="GlobalCamera" parent="." instance=ExtResource("1_2cecp")]
+[node name="GlobalCamera" parent="." unique_id=1874183820 instance=ExtResource("1_2cecp")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1862016217]
 script = ExtResource("2_ltj1c")
 
-[node name="LevelChange" parent="." instance=ExtResource("2_foh2a")]
+[node name="LevelChange" parent="." unique_id=1430103726 instance=ExtResource("2_foh2a")]
 
-[node name="SpawnedObjectLoader" type="Node" parent="."]
+[node name="SpawnedObjectLoader" type="Node" parent="." unique_id=1320129960]
 script = ExtResource("3_tgvs8")
 
-[node name="DialogueUi" parent="." instance=ExtResource("4_2k1lg")]
+[node name="DialogueUi" parent="." unique_id=1074017789 instance=ExtResource("4_2k1lg")]
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("5_cww2u")]
+[node name="PlayerCharacter" parent="." unique_id=354927585 instance=ExtResource("5_cww2u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Map" type="Node3D" parent="."]
+[node name="Map" type="Node3D" parent="." unique_id=381703420]
 
-[node name="Lighting" type="Node3D" parent="Map"]
+[node name="Lighting" type="Node3D" parent="Map" unique_id=1743654651]
 
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map"]
-bake_mask = 4293918721
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=956917351]
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=1712307057]
 metadata/_edit_lock_ = true
 
-[node name="Ground" type="StaticBody3D" parent="Map/OccluderInstance3D/NavigationRegion3D"]
+[node name="Ground" type="StaticBody3D" parent="Map/OccluderInstance3D/NavigationRegion3D" unique_id=1538162137]
 
-[node name="GroundMesh" type="MeshInstance3D" parent="Map/OccluderInstance3D/NavigationRegion3D/Ground"]
+[node name="GroundMesh" type="MeshInstance3D" parent="Map/OccluderInstance3D/NavigationRegion3D/Ground" unique_id=753643922]
 
-[node name="TreeWall" type="MeshInstance3D" parent="Map/OccluderInstance3D/NavigationRegion3D/Ground"]
+[node name="TreeWall" type="MeshInstance3D" parent="Map/OccluderInstance3D/NavigationRegion3D/Ground" unique_id=1346877839]
 
-[node name="NavProps" type="Node3D" parent="Map/OccluderInstance3D/NavigationRegion3D"]
+[node name="NavProps" type="Node3D" parent="Map/OccluderInstance3D/NavigationRegion3D" unique_id=2096166886]
 
-[node name="Props" type="Node3D" parent="Map/OccluderInstance3D"]
+[node name="Props" type="Node3D" parent="Map/OccluderInstance3D" unique_id=668119054]
 
-[node name="Cinematics" type="Node3D" parent="Map"]
+[node name="Cinematics" type="Node3D" parent="Map" unique_id=218312205]
 
-[node name="CinematicsLevelX" type="AnimationPlayer" parent="Map/Cinematics"]
+[node name="CinematicsLevelX" type="AnimationPlayer" parent="Map/Cinematics" unique_id=732591327]
 
-[node name="Enemies" type="Node3D" parent="."]
+[node name="Enemies" type="Node3D" parent="." unique_id=1040168013]

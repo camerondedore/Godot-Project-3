@@ -201,6 +201,9 @@ size = Vector3(3, 6, 2)
 [sub_resource type="SphereShape3D" id="SphereShape3D_lo1on"]
 radius = 1.5
 
+[sub_resource type="QuadMesh" id="QuadMesh_iijje"]
+size = Vector2(50, 50)
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q8iwm"]
 _data = {
 &"l5c1": ExtResource("151_foouo"),
@@ -283,7 +286,7 @@ interior = true
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=949903243]
 occluder = ExtResource("9_7x805")
-bake_mask = 4293918721
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=794098328]
@@ -7631,6 +7634,13 @@ transform = Transform3D(1, 0, 0, 0, 0.0738126, -0.997272, 0, 0.997272, 0.0738126
 
 [node name="WeaponHatchet2" parent="Map/OccluderInstance3D/Props/Weapons" unique_id=514119773 instance=ExtResource("115_060it")]
 transform = Transform3D(-0.256687, -0.909211, 0.32779, -0.238515, 0.388256, 0.890151, -0.936602, 0.150307, -0.316521, 44.6768, 3.91399, -11.477)
+
+[node name="OccluderWall" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1019289590]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 34.999996, 24.5, 33.499996)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_iijje")
 
 [node name="Audio" type="Node3D" parent="Map" unique_id=879430031]
 

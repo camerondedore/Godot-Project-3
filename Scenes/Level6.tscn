@@ -239,6 +239,12 @@ size = Vector3(8.5, 17, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0psg"]
 size = Vector3(5, 5, 0.5)
 
+[sub_resource type="QuadMesh" id="QuadMesh_7fp7t"]
+size = Vector2(50, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_21cbu"]
+size = Vector2(100, 50)
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6wc0x"]
 _data = {
 &"l6c1": ExtResource("157_xekb3"),
@@ -549,7 +555,7 @@ cull_mask = 1048479
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=376759246]
 occluder = ExtResource("3_3qwh3")
-bake_mask = 4293918721
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=1063477003]
@@ -11380,6 +11386,41 @@ transform = Transform3D(0.281192, 0.118373, 1.45649, -0.805644, 1.24999, 0.05394
 
 [node name="PropAbatis11" parent="Map/OccluderInstance3D/Props/Lumber" unique_id=490789179 instance=ExtResource("112_aohjs")]
 transform = Transform3D(0.150545, -0.284166, -1.34031, -0.376459, 1.2879, -0.315339, 1.31737, 0.400512, 0.0630537, -3.74515, 18, 166.61)
+
+[node name="OccluderWall" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1497438245]
+transform = Transform3D(0.39269516, 0, 0.9196687, 0, 1, 0, -0.9196687, 0, 0.39269516, 35.030807, 15, -29.999397)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_7fp7t")
+
+[node name="OccluderWall2" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=846847145]
+transform = Transform3D(0.7028675, 0, 0.71132094, 0, 1, 0, -0.71132094, 0, 0.7028675, 10.031548, 15, 7.8119698)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_7fp7t")
+
+[node name="OccluderWall3" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1833851432]
+transform = Transform3D(0.7113208, 0, -0.7028675, 0, 1, 0, 0.7028675, 0, 0.7113208, -17.468452, 15, 4.8119698)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_7fp7t")
+
+[node name="OccluderWall4" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1712037144]
+transform = Transform3D(0.9999821, 0, 0.005977392, 0, 1, 0, -0.005977392, 0, 0.9999821, 84.53155, 17.5, 61.311966)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_7fp7t")
+
+[node name="OccluderWall5" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1932825969]
+transform = Transform3D(0.9999821, 0, 0.005977392, 0, 1, 0, -0.005977392, 0, 0.9999821, -8.968452, 17.5, 100.311966)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_21cbu")
 
 [node name="Audio" type="Node3D" parent="Map" unique_id=66568416]
 

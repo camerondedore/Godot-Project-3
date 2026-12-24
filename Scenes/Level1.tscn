@@ -191,7 +191,7 @@ script = ExtResource("4_xfsdn")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=985350379]
 occluder = ExtResource("6_supt6")
-bake_mask = 4293918721
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=594900957]

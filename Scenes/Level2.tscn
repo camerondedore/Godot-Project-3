@@ -256,6 +256,12 @@ size = Vector3(15, 8, 1)
 height = 4.0
 radius = 2.0
 
+[sub_resource type="QuadMesh" id="QuadMesh_p5sul"]
+size = Vector2(75, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_1t77j"]
+size = Vector2(50, 50)
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ytqy4"]
 _data = {
 &"l2c1": ExtResource("79_n40vy"),
@@ -333,7 +339,7 @@ script = ExtResource("5_b0p0a")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=1891724051]
 occluder = ExtResource("6_l1egs")
-bake_mask = 4293918721
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=1941642793]
@@ -11996,6 +12002,34 @@ transform = Transform3D(-0.429581, 0.391507, 0.813746, -7.45058e-09, 0.90113, -0
 
 [node name="WeaponSpear" parent="Map/OccluderInstance3D/Props/Weapons" unique_id=1543601246 instance=ExtResource("88_otgv8")]
 transform = Transform3D(0.0147888, -0.252084, 0.967592, 0.999776, 0.018393, -0.0104888, -0.0151527, 0.96753, 0.252299, 25.305, 4.46454, -87.6585)
+
+[node name="OccluderWall" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=881452889]
+transform = Transform3D(0.8660253, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, 0.8660253, -62.99037, 19, -53.10769)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_p5sul")
+
+[node name="OccluderWall2" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1426149106]
+transform = Transform3D(0.7071068, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071068, -4.427805, 19, -192.46278)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_p5sul")
+
+[node name="OccluderWall3" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=518917147]
+transform = Transform3D(0.7071068, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071068, 137.98349, 19, -115.953835)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_p5sul")
+
+[node name="OccluderWall4" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=1218939466]
+transform = Transform3D(-1.7682973e-07, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -1.7682973e-07, -23.082502, 19, 41.09746)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_1t77j")
 
 [node name="Pickups" type="Node3D" parent="Map" unique_id=1120000511]
 

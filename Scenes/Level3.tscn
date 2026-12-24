@@ -232,6 +232,12 @@ data = PackedVector3Array(27.9969, 1.9996, -28.0045, 24.4993, 1.9996, -31.5028, 
 [sub_resource type="BoxShape3D" id="BoxShape3D_maje4"]
 size = Vector3(10, 5, 1)
 
+[sub_resource type="QuadMesh" id="QuadMesh_f7e2x"]
+size = Vector2(150, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_t1ot7"]
+size = Vector2(100, 50)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_dtkg7"]
 size = Vector2(8, 14)
 
@@ -337,7 +343,7 @@ size = Vector3(17, 8.5, 13)
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Map" unique_id=1171492748]
 occluder = ExtResource("8_avvxw")
-bake_mask = 4293918721
+bake_mask = 4293918849
 metadata/_edit_lock_ = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Map/OccluderInstance3D" unique_id=422949747]
@@ -10810,6 +10816,22 @@ transform = Transform3D(-0.0579997, -0.185388, -0.980953, -5.17427e-10, 0.982607
 
 [node name="PropIvyHanging27" parent="Map/OccluderInstance3D/Props/Plants/Ivy" unique_id=425885039 instance=ExtResource("156_aro2w")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -69.8957, 11.8819, -115.159)
+
+[node name="OccluderWall" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=188445614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 13.5, -139)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_f7e2x")
+skeleton = NodePath("../../../WorldEnvironment")
+
+[node name="OccluderWall2" type="MeshInstance3D" parent="Map/OccluderInstance3D" unique_id=376541635]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -74, 13.5, -20.5)
+layers = 128
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_t1ot7")
+skeleton = NodePath("../../../WorldEnvironment")
 
 [node name="WaterArea" type="Area3D" parent="Map/OccluderInstance3D" unique_id=1195143753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.75, 8.9, -125.25)
