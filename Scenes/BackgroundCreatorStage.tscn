@@ -8,12 +8,29 @@
 [ext_resource type="PackedScene" uid="uid://565phnp5c2il" path="res://Prefabs/Trees/PropTreeFir2.tscn" id="6_bk0k0"]
 [ext_resource type="PackedScene" uid="uid://c7ytuc8otu665" path="res://Prefabs/Plants/PropBlackberryBushBg.tscn" id="7_c2f0p"]
 [ext_resource type="PackedScene" uid="uid://b2nm06r5cea5p" path="res://Prefabs/Trees/PropTreeBigBase.tscn" id="8_q2j5v"]
+[ext_resource type="Material" uid="uid://cqujvd546wo3l" path="res://Materials/Terrain/TerrainDefault.tres" id="9_b3ttb"]
+[ext_resource type="Script" uid="uid://bsd6kqk6kcwxx" path="res://addons/PropPainter/ToolPropPainter.cs" id="10_j6t4d"]
+[ext_resource type="PackedScene" uid="uid://bbage8fj6ncrj" path="res://Prefabs/Plants/PropFern1.tscn" id="11_841sd"]
+[ext_resource type="PackedScene" uid="uid://ewttxbpcubd5" path="res://Prefabs/Plants/PropFern2.tscn" id="12_2snn6"]
+[ext_resource type="PackedScene" uid="uid://dqfpswbl7lof" path="res://Prefabs/Plants/PropDandelion1.tscn" id="13_t5kws"]
+[ext_resource type="PackedScene" uid="uid://dkxfmtnxwys07" path="res://Prefabs/Plants/PropDandelion2.tscn" id="14_vxhd0"]
+[ext_resource type="PackedScene" uid="uid://btd0dajjds3g0" path="res://Prefabs/Plants/PropMushroom.tscn" id="15_jk6f4"]
+[ext_resource type="PackedScene" uid="uid://77mhee3d46dt" path="res://Prefabs/Plants/PropBlackberryBush.tscn" id="16_j6t4d"]
+[ext_resource type="PackedScene" uid="uid://d2ii8qhujvfub" path="res://Prefabs/Trees/PropTreeOak1.tscn" id="17_t5kws"]
+[ext_resource type="PackedScene" uid="uid://gsb5ckq8e2no" path="res://Prefabs/Trees/PropTreeOak2.tscn" id="18_vxhd0"]
+[ext_resource type="PackedScene" uid="uid://b4gpa2vaq1o5l" path="res://Prefabs/Trees/PropTreeOak3.tscn" id="19_jk6f4"]
 
 [sub_resource type="Environment" id="Environment_o13yb"]
 background_mode = 1
 background_color = Color(0, 0, 1, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.262745, 0.380392, 0.337255, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f7e2x"]
+size = Vector2(50, 50)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_nui7r"]
+data = PackedVector3Array(25, 0, 25, -25, 0, 25, 25, 0, -25, -25, 0, 25, -25, 0, -25, 25, 0, -25)
 
 [node name="Node3D" type="Node3D" unique_id=1013393711]
 
@@ -25,12 +42,6 @@ shadow_opacity = 0.9
 
 [node name="Sun2" type="DirectionalLight3D" parent="." unique_id=1586237915]
 transform = Transform3D(0.9659258, 7.450581e-09, -0.25881907, 0.25, 0.258819, 0.9330128, 0.0669873, -0.9659258, 0.24999999, 0, 0, 0)
-visible = false
-shadow_enabled = true
-shadow_opacity = 0.8
-
-[node name="Sun2Sideways" type="DirectionalLight3D" parent="." unique_id=2137666870]
-transform = Transform3D(-0.008518572, 0.24999991, 0.9682085, -0.99771726, -0.066987164, 0.008518578, 0.0669873, -0.9659258, 0.24999994, 0, 0, 0)
 shadow_enabled = true
 shadow_opacity = 0.8
 
@@ -511,11 +522,608 @@ transform = Transform3D(0.404631, 0, -0.91448, 0, 1, 0, 0.91448, 0, 0.404631, -2
 [node name="PropBlackberryBushBg24" parent="TreeWallSolid" unique_id=626121147 instance=ExtResource("7_c2f0p")]
 transform = Transform3D(-0.527653, 0, -0.84946, 0, 1, 0, 0.84946, 0, -0.527653, -27.2324, 0, -10.4597)
 
-[node name="PropTreeBigBase" parent="." unique_id=675283312 instance=ExtResource("8_q2j5v")]
+[node name="TreeBig" type="Node3D" parent="." unique_id=60555544]
+visible = false
+
+[node name="Sun2Sideways" type="DirectionalLight3D" parent="TreeBig" unique_id=2137666870]
+transform = Transform3D(-0.008518574, 0.24999993, 0.96820843, -0.9977175, -0.06698732, 0.008518513, 0.06698731, -0.9659259, 0.24999994, 0, 0, 0)
+shadow_enabled = true
+shadow_opacity = 0.8
+
+[node name="PropTreeBigBase" parent="TreeBig" unique_id=675283312 instance=ExtResource("8_q2j5v")]
 transform = Transform3D(-2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, 0, 0, 0.05, 0, 0, 0)
 metadata/_edit_group_ = true
 
-[node name="OccluderColliderMesh" parent="PropTreeBigBase" index="1" unique_id=308375014]
+[node name="OccluderColliderMesh" parent="TreeBig/PropTreeBigBase" index="1" unique_id=308375014]
 visible = false
 
-[editable path="PropTreeBigBase"]
+[node name="Forest" type="Node3D" parent="." unique_id=1618678735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Forest" unique_id=234711185]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.3421669, 134.9031, -0.33865198)
+fov = 20.0
+
+[node name="Ground" type="StaticBody3D" parent="Forest" unique_id=301205549]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Forest/Ground" unique_id=1760262188]
+mesh = SubResource("PlaneMesh_f7e2x")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("9_b3ttb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Forest/Ground" unique_id=429671809]
+shape = SubResource("ConcavePolygonShape3D_nui7r")
+
+[node name="Plants" type="Node3D" parent="Forest" unique_id=527688201]
+visible = false
+
+[node name="ToolPropPainter" type="Node" parent="Forest/Plants" unique_id=1820341090]
+script = ExtResource("10_j6t4d")
+toolSpeed = 0.2
+propsToPaint = [ExtResource("11_841sd"), ExtResource("12_2snn6"), ExtResource("13_t5kws"), ExtResource("14_vxhd0"), ExtResource("15_jk6f4")]
+metadata/_custom_type_script = "uid://bsd6kqk6kcwxx"
+
+[node name="PropFern2!1798166475_977" parent="Forest/Plants" unique_id=268434143 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.6522575, -0.0044995053, 0.83148843, 0.011928496, 1.0972893, 0.014863228, -0.83141404, 0.019273004, -0.6521026, 0.86657333, 0, 8.379184)
+
+[node name="PropFern1!1798166476_231" parent="Forest/Plants" unique_id=502794530 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.8979844, -0.03336825, -0.32447606, 0.028315082, 0.9791867, -0.017379073, 0.3248717, 0.00689016, 0.8984056, 3.3576927, 7.6293945e-06, 7.968405)
+
+[node name="PropMushroom!1798166476_515" parent="Forest/Plants" unique_id=2103427468 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.16540521, 0.025183445, -0.8919975, 0.0155657185, 1.0092573, 0.020132681, 0.8921489, -0.012939926, -0.16572842, 2.0341759, 0, 7.0551414)
+
+[node name="PropDandelion1!1798166476_983" parent="Forest/Plants" unique_id=1322440698 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.9347107, -0.0018229447, -0.35179415, -0.0063288705, 0.9890059, -0.022039011, 0.35174206, 0.022639364, 0.9344526, -4.344719, 7.6293945e-06, 5.0167036)
+
+[node name="PropFern1!1798166477_302" parent="Forest/Plants" unique_id=1090020602 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.3309825, 0.030440236, -1.0267768, 0.0036095104, 1.0551418, 0.033858106, 1.027242, -0.01351554, 0.3307137, -4.866791, 0, 3.177784)
+
+[node name="PropMushroom!1798166477_846" parent="Forest/Plants" unique_id=1727840197 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.2664529, -0.016704507, 0.8850099, 0.025683885, 1.045258, 0.023140678, -0.8847603, 0.035373714, -0.26585633, 6.4030533, 0, -0.78334534)
+
+[node name="PropDandelion1!1798166478_116" parent="Forest/Plants" unique_id=2100362788 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.7131401, 0.0027234983, -0.71852213, 0.019800738, 0.91025513, 0.023916017, 0.71825564, -0.02779784, 0.71274537, 2.4388504, 0, -1.4702888)
+
+[node name="PropMushroom!1798166478_343" parent="Forest/Plants" unique_id=397293998 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.9185686, 0.021130208, 0.12781782, -0.021474339, 0.98938924, 0.01064345, -0.12754792, -0.014401913, 0.9187205, 5.4395676, 0, 0.07921147)
+
+[node name="PropMushroom!1798166478_668" parent="Forest/Plants" unique_id=518178688 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(1.0896318, 0.0052139745, -0.066316776, -0.007472226, 1.0968766, -0.03745792, 0.06609823, 0.038046367, 1.0890001, 3.4279442, 0, -0.52727985)
+
+[node name="PropMushroom!1798166479_351" parent="Forest/Plants" unique_id=1973065673 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.6874895, -0.035238624, -0.6310043, -0.02398814, 1.0809019, -0.018854959, 0.6312816, 0.002697123, -0.68790394, 3.7010422, -7.6293945e-06, 3.6534405)
+
+[node name="PropMushroom!1798166479_557" parent="Forest/Plants" unique_id=840465478 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.116704725, -0.020316988, 1.0212412, 0.0337884, 0.97406775, 0.01769752, -1.020907, 0.029915653, 0.11732864, 7.6452713, 0, 10.204598)
+
+[node name="PropFern1!1798166479_758" parent="Forest/Plants" unique_id=966443019 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.020778064, 0.027739743, -1.0624259, 0.0018143759, 0.99519044, 0.029589653, 1.0628372, -0.0011565941, -0.020820536, -6.507435, 0, 9.195191)
+
+[node name="PropFern2!1798166479_958" parent="Forest/Plants" unique_id=841364438 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.6003055, 0.041374207, 0.7145618, -0.026538687, 0.9467968, -0.030968782, -0.7152325, -0.00040487305, 0.6008917, -2.01791, 0, 5.6196847)
+
+[node name="PropFern1!1798166480_158" parent="Forest/Plants" unique_id=924542808 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.3391392, 0.006537325, 0.92736804, -0.0022141018, 0.973587, -0.0062500588, -0.92738914, 6.6253284e-05, 0.3391464, -1.1940155, -7.6293945e-06, 2.2098827)
+
+[node name="PropFern2!1798166480_365" parent="Forest/Plants" unique_id=560193346 instance=ExtResource("12_2snn6")]
+transform = Transform3D(1.0168982, 0.0058573363, 0.014239374, -0.0063965605, 0.9238527, -0.0037049009, -0.014262485, 0.0032838415, 1.0169119, -0.6119995, 0, -1.2568705)
+
+[node name="PropDandelion1!1798166480_564" parent="Forest/Plants" unique_id=1098964674 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.6730026, -0.0072020916, -0.82377505, 0.024473991, 0.9593086, -0.030293787, 0.8234501, -0.034398124, -0.6723678, -2.913681, 0, -7.011182)
+
+[node name="PropFern1!1798166480_971" parent="Forest/Plants" unique_id=481048042 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.493476, -0.031797137, -0.8204134, 5.4124415e-05, 1.0768836, -0.03301076, 0.8209001, -0.01918554, -0.49318123, 9.94981, 0, -7.6175013)
+
+[node name="PropFern1!1798166481_178" parent="Forest/Plants" unique_id=1060556808 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.7807713, -0.018017242, 0.75087136, -0.006397705, 0.90706784, 0.037666917, -0.7511521, -0.026453363, 0.78015876, 3.9818497, 0, -6.5966)
+
+[node name="PropFern2!1798166481_38" parent="Forest/Plants" unique_id=1758346615 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.26693347, 0.015477622, 0.9053284, -0.026717266, 1.0014129, -0.007322023, -0.9050516, -0.024996938, 0.26723126, 7.991661, 0, -2.2686841)
+
+[node name="PropMushroom!1798166481_78" parent="Forest/Plants" unique_id=530253026 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.36888623, 0.040679485, 0.93957293, 0.018141259, 1.0986136, -0.033029877, -0.94014096, 0.005237652, -0.3693007, 6.611782, -7.6293945e-06, 3.0203018)
+
+[node name="PropFern2!1798166481_98" parent="Forest/Plants" unique_id=661933847 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.4717999, 0.01950224, -0.97813624, 0.0045357365, 0.91730326, 0.027815932, 0.97839814, -0.013656815, 0.47154465, 6.47633, 0, 7.317992)
+
+[node name="PropMushroom!1798166482_379" parent="Forest/Plants" unique_id=780184496 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-1.0093098, -0.0015408936, 0.099804394, -0.0014383462, 1.0085182, 0.0012017488, -0.099806055, 0.0010484366, -1.0093102, 8.956989, 0, 5.586632)
+
+[node name="PropDandelion2!1798166482_586" parent="Forest/Plants" unique_id=207226282 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(1.0500134, 0.005414777, 0.16312322, 0.00015081384, 1.0600538, -0.03628813, -0.16321334, 0.035814837, 1.0494001, 8.081608, 0, 4.0408115)
+
+[node name="PropFern2!1798166482_793" parent="Forest/Plants" unique_id=2115501223 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.25295335, -0.0014916766, 1.0282866, 0.019470694, 0.9179715, -0.0030182523, -1.0281036, 0.01701795, 0.2529412, 7.995926, 0, 0.038113117)
+
+[node name="PropDandelion1!1798166486_976" parent="Forest/Plants" unique_id=1797829429 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.45110202, -0.0035095182, -0.8204231, -0.0037730136, 1.0266324, -0.005726898, 0.82042074, 0.0066510374, 0.45107698, -8.988697, 0, 1.4515815)
+
+[node name="PropFern2!1798166487_175" parent="Forest/Plants" unique_id=1962794013 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.4813935, -0.01743056, 0.98464596, 0.027305795, 1.089463, 0.006161497, -0.9844234, 0.021695636, 0.4816732, -11.230549, 0, -3.3217874)
+
+[node name="PropDandelion2!1798166487_375" parent="Forest/Plants" unique_id=852266350 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.69787765, -0.0007200746, 0.7113788, -0.015075442, 1.0360985, -0.013819526, -0.7112194, -0.021255212, -0.69774115, -7.572117, 0, -8.694689)
+
+[node name="PropDandelion1!1798166488_382" parent="Forest/Plants" unique_id=390527487 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.91096556, -0.002980765, -0.13897526, 0.00175164, 0.90479463, -0.031587914, 0.13899736, -0.030937634, -0.91042274, -5.9059525, 0, -10.449365)
+
+[node name="PropMushroom!1798166488_583" parent="Forest/Plants" unique_id=287568885 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.9607097, 0.031474642, -0.38499603, 0.028859112, 1.096166, 0.007874857, 0.38506135, -0.0036263952, -0.96113694, -5.8923454, 0, -10.322702)
+
+[node name="PropFern1!1798166488_789" parent="Forest/Plants" unique_id=782168822 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.89483535, 0.0043699155, -0.47005644, 0.020575581, 0.98778504, -0.029565664, 0.46962717, -0.034950912, -0.89435804, -4.939083, 0, -7.0526304)
+
+[node name="PropDandelion2!1798166490_772" parent="Forest/Plants" unique_id=148105478 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.024796462, -0.0030258538, 0.9499173, 0.011375668, 1.0272164, 0.0030966036, -0.9498533, 0.012381179, -0.024761045, 8.529778, 7.6293945e-06, -10.819313)
+
+[node name="PropMushroom!1798166490_973" parent="Forest/Plants" unique_id=1261757397 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.054798238, -0.0070736483, -0.9212902, -0.031442594, 1.0916089, -0.007854166, 0.9207729, 0.037697285, 0.05456082, 8.05534, 7.6293945e-06, -10.307913)
+
+[node name="PropFern2!1798166492_195" parent="Forest/Plants" unique_id=855974106 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-1.0277889, -0.037192483, -0.1031154, -0.035586048, 1.0793377, -0.0018591383, 0.10311813, 0.0017779794, -1.0284033, 10.391552, 0, -1.3394504)
+
+[node name="PropFern2!1798166493_341" parent="Forest/Plants" unique_id=838839023 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.9206589, 0.012816583, 0.5711391, 0.012919894, 1.0029197, -0.0054375445, -0.57116073, 0.002027301, -0.920747, 1.0590897, 0, 5.770706)
+
+[node name="PropDandelion2!1798166493_542" parent="Forest/Plants" unique_id=323107915 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.8670874, -0.024438225, -0.28678718, 0.019174973, 1.0705817, -0.008414928, 0.2869039, 0.0023063591, 0.8672972, 1.5533867, 0, 5.739809)
+
+[node name="PropFern1!1798166493_748" parent="Forest/Plants" unique_id=1270766519 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.6004177, -0.010887005, -0.7666666, 0.005572056, 0.9523972, -0.018499099, 0.76672703, -0.015446906, -0.6002359, 1.1348038, 7.6293945e-06, 4.7251406)
+
+[node name="PropMushroom!1798166493_95" parent="Forest/Plants" unique_id=325486938 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.6154673, 0.0055269273, 0.7539641, 0.00898949, 0.951767, -0.014631966, -0.7539317, 0.015860246, 0.6153193, 4.506325, 0, 6.1098175)
+
+[node name="PropFern2!1798166494_149" parent="Forest/Plants" unique_id=1209009704 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.42281157, -0.026597658, 1.0077811, -0.018936738, 0.9343587, 0.025790889, -1.0080833, -0.006396207, -0.4231693, 4.3041763, 7.6293945e-06, 5.2268357)
+
+[node name="PropMushroom!1798166494_853" parent="Forest/Plants" unique_id=965719123 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.8473903, -0.021331994, -0.4159638, 0.008520187, 1.0604019, -0.025720144, 0.41630968, 0.021718696, 0.8472127, 2.9037514, 0, 4.4737263)
+
+[node name="PropDandelion1!1798166495_931" parent="Forest/Plants" unique_id=89474176 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.9541464, 0.026625654, 0.5279668, -0.015913108, 0.98642534, -0.032015078, -0.5285468, 0.018366732, 0.9540632, -5.50869, 7.6293945e-06, -1.3514321)
+
+[node name="PropDandelion2!1798166496_27" parent="Forest/Plants" unique_id=399550278 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.43507478, -0.0088442145, -0.79495865, -0.0055680717, 1.0850971, -0.005372758, 0.79497343, 0.002759846, -0.4351043, -1.9575844, 0, -3.6714482)
+
+[node name="PropFern1!1798166496_47" parent="Forest/Plants" unique_id=56087495 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.2326185, -0.038115155, -0.92506886, 0.020511556, 1.0335596, -0.03110753, 0.9255101, -0.013326304, 0.23319702, -2.1566734, 0, -4.301137)
+
+[node name="PropMushroom!1798166496_671" parent="Forest/Plants" unique_id=1544413117 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-0.3647875, 0.006451, 0.8872002, -0.017695278, 1.0602081, -0.01358347, -0.8870429, -0.023802593, -0.3645812, -0.9801445, 0, -6.8248277)
+
+[node name="PropFern1!1798166497_21" parent="Forest/Plants" unique_id=459543962 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.77228606, 0.005681906, 0.4755956, -0.020377336, 1.0018519, 0.02329084, -0.47518662, -0.03372783, 0.7719519, 4.9409523, 7.6293945e-06, -10.574154)
+
+[node name="PropDandelion1!1798166503_597" parent="Forest/Plants" unique_id=574703688 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.4119141, 0.013732909, -0.83192444, 0.020154705, 1.0431125, 0.003654095, 0.83177, -0.018474875, -0.41207913, -5.7048836, 0, -2.3663025)
+
+[node name="PropDandelion2!1798166503_951" parent="Forest/Plants" unique_id=1376337912 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.8082259, 0.013497937, 0.72489953, 0.02358973, 1.0187467, 0.0047639804, -0.72465825, 0.018108644, -0.80833983, -9.5193405, 0, -5.0431848)
+
+[node name="PropDandelion2!1798166504_242" parent="Forest/Plants" unique_id=1838162974 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.9202927, -0.008179685, 0.28863102, 0.014354708, 0.9511242, -0.018065916, -0.28839308, 0.021239778, 0.9201528, -11.135113, -7.6293945e-06, -8.530414)
+
+[node name="PropDandelion1!1798166508_804" parent="Forest/Plants" unique_id=1699687989 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.91516644, -0.013284621, -0.5080347, -0.009584948, 1.0004919, -0.011368639, 0.50813437, -0.0050537325, -0.91520137, -12.012882, 7.6293945e-06, 5.978743)
+
+[node name="PropMushroom!1798166510_194" parent="Forest/Plants" unique_id=283506041 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.51503044, -0.0027062076, -0.8244801, 0.031061592, 0.98618627, 0.016262086, 0.8238991, -0.03548825, 0.5147805, -2.8524399, 0, 10.468505)
+
+[node name="PropMushroom!1798166511_008" parent="Forest/Plants" unique_id=893947980 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.96466255, 0.0062500085, -0.059212152, -0.007195372, 1.0921042, -0.027017329, 0.05903282, 0.030981867, 0.9643, 4.671154, 0, 10.056449)
+
+[node name="PropDandelion2!1798166514_488" parent="Forest/Plants" unique_id=274624065 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.8682754, 0.02677527, -0.48484406, -0.032013264, 1.0571383, -0.0056888307, 0.48444098, 0.021868791, 0.86862195, 2.7407227, 0, -10.484626)
+
+[node name="PropDandelion2!1798166514_681" parent="Forest/Plants" unique_id=586002665 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.1634044, 0.023437344, -0.9104084, 0.010624319, 0.93389124, 0.025484787, 0.91064215, -0.015101128, 0.16306514, -0.35157776, 7.6293945e-06, -10.570406)
+
+[node name="PropDandelion1!1798166514_888" parent="Forest/Plants" unique_id=1737517222 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.65193033, -0.0048339255, 0.737306, -0.016225036, 0.9660626, 0.020915328, -0.73714393, -0.025538813, 0.65161335, -0.15346527, 0, -8.933595)
+
+[node name="PropFern2!1798166515_094" parent="Forest/Plants" unique_id=332941470 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.9092463, -0.03368316, -0.20972674, -0.029396854, 1.0566721, -0.0048937867, 0.20977579, 0.002081006, -0.9097195, 2.7633324, 0, -9.743806)
+
+[node name="PropDandelion1!1798166515_302" parent="Forest/Plants" unique_id=1298444308 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.58184904, -0.012357046, 0.7393313, 0.029283164, 1.009196, -0.008399266, -0.7388408, 0.030267028, 0.5819024, 0.5315666, 7.6293945e-06, -8.440866)
+
+[node name="PropFern2!1798166515_495" parent="Forest/Plants" unique_id=1803783045 instance=ExtResource("12_2snn6")]
+transform = Transform3D(1.09273, 0.030900428, -0.081677705, -0.036210008, 0.97839326, -0.020348014, 0.08097687, 0.020521889, 1.0930884, 1.2743874, 0, -7.1520576)
+
+[node name="PropFern1!1798166515_925" parent="Forest/Plants" unique_id=333212928 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.7878336, 0.00046014224, -0.4928021, -0.004580921, 1.0921457, -0.006585211, 0.49278095, 0.009416997, 0.78780615, 9.161034, 0, -3.561687)
+
+[node name="PropFern2!1798166516_132" parent="Forest/Plants" unique_id=1042460835 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.10353908, -0.01552103, -1.0515177, 0.019271474, 0.9307234, -0.015802931, 1.0514888, -0.015529772, 0.10383157, 7.722889, 0, -4.826984)
+
+[node name="PropDandelion2!1798166516_332" parent="Forest/Plants" unique_id=1617507928 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(1.0266999, 0.03000193, 0.030171316, -0.0330486, 0.91696215, -0.019135738, -0.030776143, 0.016202915, 1.0270714, 6.618206, 7.6293945e-06, -6.382936)
+
+[node name="PropFern1!1798166516_538" parent="Forest/Plants" unique_id=781578739 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.12114046, -0.023891743, -0.97745925, 0.029436765, 1.0890732, -0.018108, 0.97725457, -0.029843332, 0.121711284, 7.195156, 0, -4.754676)
+
+[node name="PropFern1!1798166517_077" parent="Forest/Plants" unique_id=2046620356 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.9110275, -0.0018807234, 0.09971979, 0.0035561859, 0.9549047, -0.015905099, -0.099672705, 0.016879525, 0.9108904, -3.8077698, 7.6293945e-06, 0.6377343)
+
+[node name="PropFern1!1798166517_285" parent="Forest/Plants" unique_id=1036855091 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.13292521, 0.032322273, -0.890996, 0.024454853, 1.0943152, 0.023240035, 0.89105743, -0.025211476, -0.13355388, -1.3823624, 7.6293945e-06, 0.546988)
+
+[node name="PropMushroom!1798166517_479" parent="Forest/Plants" unique_id=260489106 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.31567785, -0.011938424, 0.9710703, 0.0007012235, 0.98843175, 0.012740116, -0.9711483, -0.0031669557, 0.31566167, 0.7092972, 0, 0.8643483)
+
+[node name="PropDandelion2!1798166518_166" parent="Forest/Plants" unique_id=450967641 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.5231225, 0.025396625, 0.77641714, 0.0228802, 0.99207854, -0.013478438, -0.77644986, 0.012123657, -0.5234976, -10.108269, 0, 7.851515)
+
+[node name="PropFern1!1798166518_983" parent="Forest/Plants" unique_id=1115344053 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.758223, -0.017772265, -0.69344807, -0.010847945, 1.0119188, -0.014877922, 0.693598, -0.0036016563, -0.7582918, -12.1931305, 7.6293945e-06, 9.102879)
+
+[node name="PropDandelion2!1798166520_156" parent="Forest/Plants" unique_id=585306090 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.3120969, 6.181498e-05, -0.99811935, 0.0027811355, 0.92607427, -0.00079648185, 0.99811554, -0.0025610721, -0.31209588, -1.6908836, 0, 8.149244)
+
+[node name="PropFern2!1798166520_351" parent="Forest/Plants" unique_id=1091593912 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.6572794, 0.012622946, -0.67394704, -0.008632356, 0.98814523, 0.025206093, 0.67399895, 0.024965653, -0.6569059, -3.1390839, 7.6293945e-06, 7.135845)
+
+[node name="PropDandelion2!1798166520_562" parent="Forest/Plants" unique_id=1058610319 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.44439894, 0.005114755, -0.97128063, 0.027309055, 1.0505257, 0.018208593, 0.97091055, -0.031889506, 0.4440562, -2.2145004, 7.6293945e-06, 6.8929844)
+
+[node name="PropDandelion2!1798166520_77" parent="Forest/Plants" unique_id=282525634 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.90049297, -0.019582525, 0.30555823, 0.031695746, 0.9390738, -0.031808153, -0.30455497, 0.039830964, 0.9001491, -0.48783875, 7.6293945e-06, 8.167795)
+
+[node name="PropFern2!1798166520_968" parent="Forest/Plants" unique_id=863118959 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.7790453, 0.0054939417, -0.5396382, 0.006298612, 0.98637044, 0.018359276, 0.53962725, -0.01944452, 0.77884686, -1.2823944, 0, 10.070093)
+
+[node name="PropDandelion2!1798166534_313" parent="Forest/Plants" unique_id=1486341089 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.9496345, -0.017676475, 0.5055719, 0.0023813485, 1.0787209, 0.03301532, -0.5058734, -0.028104622, 0.949224, -10.003395, 0, -2.2514317)
+
+[node name="PropDandelion2!1798166534_511" parent="Forest/Plants" unique_id=61338601 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.78402805, 0.0060235513, 0.6288684, -0.010107597, 0.93481547, -0.022945974, -0.62882054, -0.022536434, -0.78371894, -10.034458, 7.6293945e-06, -2.2852323)
+
+[node name="PropMushroom!1798166534_808" parent="Forest/Plants" unique_id=831951939 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(-1.0729487, 0.0094839465, -0.17107098, 0.013876865, 0.95725536, -0.01869292, 0.17084657, -0.018191278, -1.0728399, -10.264618, 0, -3.1929736)
+
+[node name="PropFern1!1798166536_007" parent="Forest/Plants" unique_id=363002098 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.32562754, -0.0041773375, 0.8759924, -0.020069726, 0.98507375, -0.0032342607, -0.87577146, -0.021021355, -0.32563558, 4.8907547, 0, -7.9628887)
+
+[node name="PropMushroom!1798166539_897" parent="Forest/Plants" unique_id=463839857 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.55320096, 0.027843064, -0.87897366, -0.02358519, 0.98829454, 0.019725386, 0.8791442, 0.008993181, 0.55362284, 7.9087486, 0, -6.785926)
+
+[node name="PropDandelion2!1798166552_65" parent="Forest/Plants" unique_id=1342174835 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.723273, 0.02096093, 0.66636556, 0.024198478, 0.98324317, -0.004670901, -0.66625595, 0.012956752, -0.72356164, -6.3615494, 0, -5.216736)
+
+[node name="PropFern1!1798166553_159" parent="Forest/Plants" unique_id=507147072 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.17044553, 0.0015046261, -0.88451886, -0.009199113, 1.0827183, 0.0030473475, 0.8844719, 0.011550966, -0.17042287, -5.7649918, 0, -6.3494663)
+
+[node name="PropFern2!1798166553_538" parent="Forest/Plants" unique_id=1155246019 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.8133578, 0.019581553, 0.63336, -0.0028162058, 0.9526569, -0.030854922, -0.63370794, 0.020899104, 0.81304836, -4.9620895, 0, -5.7441974)
+
+[node name="PropFern1!1798166554_372" parent="Forest/Plants" unique_id=1761503641 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.9240498, 0.00023876269, 0.25606114, -0.008702092, 1.050997, -0.032218043, -0.2559133, -0.03660029, -0.923488, 5.408104, 0, -5.3020825)
+
+[node name="PropMushroom!1798166554_84" parent="Forest/Plants" unique_id=1576121777 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.57635885, 0.001927831, 0.9140179, 0.0007408935, 0.984901, -0.0029676552, -0.91402006, 0.002013992, 0.57635504, 6.4386635, 0, -4.4901714)
+
+[node name="PropDandelion2!1798166555_464" parent="Forest/Plants" unique_id=548837966 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(-0.5928013, -0.006843683, 0.87096417, -0.015434654, 1.0806321, -0.0024356074, -0.87085295, -0.01449411, -0.5928338, 5.8695793, 0, -4.058435)
+
+[node name="PropDandelion2!1798166555_96" parent="Forest/Plants" unique_id=1156690903 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.85145557, -0.017379181, 0.5217435, 0.027493933, 0.942539, -0.009645238, -0.52134365, 0.02132279, 0.85159993, 4.9109077, 0, -4.2720785)
+
+[node name="PropDandelion1!1798166557_07" parent="Forest/Plants" unique_id=1106860062 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.77421814, -0.033076998, -0.7508464, -0.023099286, 1.0629635, -0.024388054, 0.7512409, -0.0014044943, -0.7745614, 5.6646233, 7.6293945e-06, -3.1011868)
+
+[node name="PropFern1!1798166558_628" parent="Forest/Plants" unique_id=1296415783 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.81113344, 0.037831787, 0.48288062, -0.022065382, 1.0448563, -0.029737594, -0.48358536, 0.015781023, 0.8113082, -6.3708534, 0, -0.28662062)
+
+[node name="PropDandelion1!1798166558_952" parent="Forest/Plants" unique_id=1052339045 instance=ExtResource("13_t5kws")]
+transform = Transform3D(0.84159136, 0.019326968, 0.46735838, -0.019265648, 1.0264618, -0.0026400327, -0.46731275, -0.007511119, 0.8417824, -5.2633476, 0, 0.7902713)
+
+[node name="PropFern2!1798166559_809" parent="Forest/Plants" unique_id=1007571165 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.24452804, -0.034536656, -0.8842524, 0.02072955, 0.91208786, -0.030304618, 0.88469166, -0.011825577, 0.24511676, -10.974052, 0, 6.3836365)
+
+[node name="PropMushroom!1798166560_07" parent="Forest/Plants" unique_id=114842431 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.96824956, 0.014017693, 0.5148685, -0.0133267185, 0.9743701, -0.008540905, -0.51493776, 0.0011408529, 0.9683404, -10.400337, 0, 6.5947514)
+
+[node name="PropFern1!1798166561_298" parent="Forest/Plants" unique_id=699690490 instance=ExtResource("11_841sd")]
+transform = Transform3D(-1.0278742, 0.0055531925, -0.1685862, 0.002153638, 0.98077416, 0.023290485, 0.16867551, 0.021317568, -1.0276273, 9.05442, 0, 8.545015)
+
+[node name="PropMushroom!1798166561_581" parent="Forest/Plants" unique_id=265754607 instance=ExtResource("15_jk6f4")]
+transform = Transform3D(0.13332874, 0.031201566, 1.0446169, 0.013056265, 0.98771197, -0.03519402, -1.0450648, 0.016320417, 0.13283192, 7.78059, 0, 7.842407)
+
+[node name="PropFern1!1798166561_946" parent="Forest/Plants" unique_id=500419125 instance=ExtResource("11_841sd")]
+transform = Transform3D(0.6122276, -0.003042866, 0.86422867, 0.032745134, 0.9534255, -0.019059842, -0.8636147, 0.03399331, 0.6119402, 9.160473, 0, 7.160488)
+
+[node name="PropDandelion1!1798166562_927" parent="Forest/Plants" unique_id=1695266487 instance=ExtResource("13_t5kws")]
+transform = Transform3D(-0.61974645, 0.017063096, 0.87560844, 0.029340696, 1.0667441, -0.0002448217, -0.8752849, 0.023677116, -0.61998373, 8.567413, 0, 6.178528)
+
+[node name="PropFern2!1798166563_528" parent="Forest/Plants" unique_id=2108596795 instance=ExtResource("12_2snn6")]
+transform = Transform3D(-0.628757, 0.021939708, -0.75467706, -0.0009399785, 1.0851647, 0.026623713, 0.75493765, 0.019623842, -0.62850684, 6.21817, 0, 3.7468786)
+
+[node name="PropDandelion2!1798166564_017" parent="Forest/Plants" unique_id=10093386 instance=ExtResource("14_vxhd0")]
+transform = Transform3D(0.8165132, 0.010048919, 0.73132217, 0.013427853, 1.0830365, -0.030223547, -0.73126954, 0.03110745, 0.816017, 5.433197, 0, 3.1186438)
+
+[node name="PropFern1!1798166564_786" parent="Forest/Plants" unique_id=1272863311 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.28811127, 0.003613859, 0.953977, -0.011125095, 0.9618154, -0.0072706006, -0.9539195, -0.012308672, -0.2880439, 6.1306114, 0, 2.0916803)
+
+[node name="PropFern1!1798166566_103" parent="Forest/Plants" unique_id=1366043480 instance=ExtResource("11_841sd")]
+transform = Transform3D(-0.20221594, 0.027201962, 1.026985, -0.02452863, 1.0918953, -0.031384557, -1.0270228, -0.03143393, -0.20145892, -11.011566, 0, -9.701534)
+
+[node name="PropFern2!1798166566_36" parent="Forest/Plants" unique_id=1722200647 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.48021108, -0.019480677, -0.79788053, 0.021191858, 1.0399622, -0.0076006604, 0.79778975, -0.015898792, 0.48046762, -12.2476845, 0, -9.330285)
+
+[node name="PropFern2!1798166566_982" parent="Forest/Plants" unique_id=1595280979 instance=ExtResource("12_2snn6")]
+transform = Transform3D(0.08853889, 0.024921358, 0.9049539, -0.0003156214, 1.0940086, -0.020781098, -0.9051909, 0.0020561595, 0.08852296, -9.610687, 0, -8.325024)
+
+[node name="Bushes" type="Node3D" parent="Forest" unique_id=1976404371]
+visible = false
+
+[node name="PropBlackberryBush" parent="Forest/Bushes" unique_id=246713761 instance=ExtResource("16_j6t4d")]
+
+[node name="PropBlackberryBush2" parent="Forest/Bushes" unique_id=1011767239 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.64886695, 0, -0.76090187, 0, 1, 0, 0.76090187, 0, -0.64886695, 0.55765915, 0, -1.3383819)
+
+[node name="PropBlackberryBush3" parent="Forest/Bushes" unique_id=241438186 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9918249, 0, -0.12760738, 0, 1, 0, 0.12760738, 0, 0.9918249, -4.5356293, 0, -3.903614)
+
+[node name="PropBlackberryBush4" parent="Forest/Bushes" unique_id=14040496 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.15206604, 0, 0.9883705, 0, 1, 0, -0.9883705, 0, 0.15206604, -6.431671, 0, -2.7139416)
+
+[node name="PropBlackberryBush5" parent="Forest/Bushes" unique_id=999817577 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.8902557, 0, -0.45546138, 0, 1, 0, 0.45546138, 0, -0.8902557, -6.5803795, 0, -4.9817553)
+
+[node name="PropBlackberryBush6" parent="Forest/Bushes" unique_id=1257292328 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.5802809, 0, 0.81441665, 0, 1, 0, -0.81441665, 0, -0.5802809, -7.1514473, 0, 1.7160935)
+
+[node name="PropBlackberryBush7" parent="Forest/Bushes" unique_id=194899177 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.07697126, 0, 0.9970335, 0, 1, 0, -0.9970335, 0, 0.07697126, -6.1476593, 0, 4.169793)
+
+[node name="PropBlackberryBush8" parent="Forest/Bushes" unique_id=317476449 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.7511863, 0, 0.6600905, 0, 1, 0, -0.6600905, 0, 0.7511863, -1.449913, 0, 3.345952)
+
+[node name="PropBlackberryBush9" parent="Forest/Bushes" unique_id=9145170 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.89120996, 0, -0.45359135, 0, 1, 0, 0.45359135, 0, -0.89120996, -0.26023865, 0, 4.424093)
+
+[node name="PropBlackberryBush10" parent="Forest/Bushes" unique_id=640696424 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.89120996, 0, -0.45359135, 0, 1, 0, 0.45359135, 0, -0.89120996, 7.8444023, 0, -3.457488)
+
+[node name="PropBlackberryBush11" parent="Forest/Bushes" unique_id=1226754843 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.69046426, 0, -0.7233666, 0, 1, 0, 0.7233666, 0, 0.69046426, 10.483997, 0, -3.7920828)
+
+[node name="PropBlackberryBush12" parent="Forest/Bushes" unique_id=447715418 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.23989931, 0, -0.9707978, 0, 1, 0, 0.9707978, 0, 0.23989931, 11.413425, 0, -0.33459592)
+
+[node name="PropBlackberryBush13" parent="Forest/Bushes" unique_id=785832454 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.5281532, 0, -0.8491491, 0, 1, 0, 0.8491491, 0, -0.5281532, 11.301891, 0, -6.059895)
+
+[node name="PropBlackberryBush14" parent="Forest/Bushes" unique_id=1675354447 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.36598024, 0, -0.9306226, 0, 1, 0, 0.9306226, 0, 0.36598024, 9.666088, 0, -8.178999)
+
+[node name="PropBlackberryBush15" parent="Forest/Bushes" unique_id=25969446 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9714619, 0, -0.23719534, 0, 1, 0, 0.23719534, 0, 0.9714619, 0.28672028, 0, -7.779895)
+
+[node name="PropBlackberryBush16" parent="Forest/Bushes" unique_id=1672830025 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.96455586, 2.1205967e-08, 0.2638783, -2.1902625e-08, 1, -3.0187186e-10, -0.2638783, -5.4884586e-09, 0.96455586, 2.7032433, 0, -6.2928042)
+
+[node name="PropBlackberryBush17" parent="Forest/Bushes" unique_id=1653701999 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.99852, -2.1853799e-08, 0.054382592, -2.1902625e-08, 1, -3.0187186e-10, -0.054382592, -1.4925443e-09, -0.99852, 4.3390427, 0, -8.486264)
+
+[node name="PropBlackberryBush18" parent="Forest/Bushes" unique_id=604272162 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.7137602, -1.5844652e-08, -0.7003901, -2.1902625e-08, 1, -3.0187244e-10, 0.7003901, 1.5124924e-08, -0.7137602, 1.4763947, 0, -9.861825)
+
+[node name="PropBlackberryBush19" parent="Forest/Bushes" unique_id=1521274799 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.45064133, -1.01397095e-08, -0.892705, -2.1902624e-08, 1, -3.0187047e-10, 0.892705, 1.9416554e-08, -0.45064133, -0.48330688, 0, -5.1676416)
+
+[node name="PropBlackberryBush20" parent="Forest/Bushes" unique_id=428208941 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.8836019, -1.9494554e-08, -0.4682387, -2.1902625e-08, 1, -3.0187056e-10, 0.4682387, 9.988929e-09, -0.8836019, 7.918751, 0, 6.171426)
+
+[node name="PropBlackberryBush21" parent="Forest/Bushes" unique_id=1831300331 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.9037681, -5.469516e-08, 0.42802247, -6.107945e-08, 1, -1.1833592e-09, -0.42802247, -2.721286e-08, -0.9037681, 11.822361, 0, 5.0932846)
+
+[node name="PropBlackberryBush22" parent="Forest/Bushes" unique_id=2079687793 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9926276, 6.077258e-08, 0.12120354, -6.107945e-08, 1, -1.1833572e-09, -0.12120354, -6.228417e-09, 0.9926276, 5.7252884, 0, 5.241992)
+
+[node name="PropBlackberryBush23" parent="Forest/Bushes" unique_id=981111982 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.20958997, 1.3958709e-08, 0.97778934, -6.107945e-08, 1, -1.1833572e-09, -0.97778934, -5.9474814e-08, 0.20958997, 5.4278717, 0, 7.9187555)
+
+[node name="PropBlackberryBush24" parent="Forest/Bushes" unique_id=903437821 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9673551, 5.93854e-08, 0.2534247, -6.107945e-08, 1, -1.1833573e-09, -0.2534247, -1.4334319e-08, 0.9673551, 3.0857086, 0, 7.621339)
+
+[node name="PropBlackberryBush25" parent="Forest/Bushes" unique_id=1929817434 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.61263824, 3.8354877e-08, 0.79036343, -6.107945e-08, 1, -1.1833573e-09, -0.79036343, -4.7549996e-08, 0.61263824, -8.40852, 0, -8.702708)
+
+[node name="PropBlackberryBush26" parent="Forest/Bushes" unique_id=858021682 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(-0.27129382, -1.7709437e-08, -0.9624965, -6.107945e-08, 1, -1.1833559e-09, 0.9624965, 5.8467712e-08, -0.27129382, -6.066353, 0, -9.520608)
+
+[node name="PropBlackberryBush27" parent="Forest/Bushes" unique_id=1328333589 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.050110787, 4.2426e-09, 0.9987436, -6.107945e-08, 1, -1.1833566e-09, -0.9987436, -6.094341e-08, 0.050110787, -7.4790916, 0, -7.550212)
+
+[node name="PropBlackberryBush28" parent="Forest/Bushes" unique_id=1128450871 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.30274308, 1.9619197e-08, 0.9530723, -6.107945e-08, 1, -1.1833567e-09, -0.9530723, -5.7854866e-08, 0.30274308, 2.9741745, 0, -3.4203098)
+
+[node name="PropBlackberryBush29" parent="Forest/Bushes" unique_id=1293992268 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.97938484, 6.0059314e-08, 0.20200345, -6.107945e-08, 1, -1.1833581e-09, -0.20200345, -1.11792975e-08, 0.97938484, 5.539406, 0, -4.907399)
+
+[node name="PropBlackberryBush30" parent="Forest/Bushes" unique_id=1090793974 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9914513, 6.0402876e-08, -0.13047753, -6.107945e-08, 1, -1.1833586e-09, 0.13047753, 9.142735e-09, 0.9914513, -4.2753944, 0, 8.885366)
+
+[node name="PropBlackberryBush31" parent="Forest/Bushes" unique_id=1688863364 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9013536, 5.556665e-08, 0.433084, -6.107945e-08, 1, -1.1833583e-09, -0.433084, -2.5385898e-08, 0.9013536, -6.2829704, 0, 10.372455)
+
+[node name="PropBlackberryBush32" parent="Forest/Bushes" unique_id=1709534972 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9669244, 5.8757358e-08, -0.25506276, -6.107945e-08, 1, -1.1833584e-09, 0.25506276, 1.6723302e-08, 0.9669244, -5.5156517, 0, 7.8131623)
+
+[node name="PropBlackberryBush33" parent="Forest/Bushes" unique_id=778936522 instance=ExtResource("16_j6t4d")]
+transform = Transform3D(0.9397469, 5.7803756e-08, 0.34187073, -6.107945e-08, 1, -1.1833575e-09, -0.34187073, -1.976921e-08, 0.9397469, -8.527008, 0, 5.3222847)
+
+[node name="Trees" type="Node3D" parent="Forest" unique_id=1156712524]
+
+[node name="ToolPropPainter" type="Node" parent="Forest/Trees" unique_id=119968216]
+script = ExtResource("10_j6t4d")
+toolSpeed = 0.2
+propsToPaint = [ExtResource("6_bk0k0"), ExtResource("17_t5kws"), ExtResource("18_vxhd0"), ExtResource("19_jk6f4"), ExtResource("4_mum1c")]
+metadata/_custom_type_script = "uid://bsd6kqk6kcwxx"
+
+[node name="PropTreeOak1!1798169561_349" type="StaticBody3D" parent="Forest/Trees" unique_id=1889435612 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-0.8565631, -0.0133947935, -0.51999545, -0.020861162, 0.9057113, 0.005813062, 0.519788, 0.014276402, -0.8566715, 0.82974625, 0, -5.0750513)
+
+[node name="PropTreeOak2!1798169563_538" type="StaticBody3D" parent="Forest/Trees" unique_id=314810497 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(0.45024347, -0.007947275, -0.97800815, -0.027022067, 0.90814996, -0.022802206, 0.9776802, 0.028760223, 0.44976434, -7.3615265, 7.6293945e-06, -6.7253904)
+
+[node name="PropTreeOak1!1798169564_338" type="StaticBody3D" parent="Forest/Trees" unique_id=818299650 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-0.43568513, 0.003372378, 0.8858821, -0.021686988, 0.9011841, -0.014779977, -0.88562423, -0.023727065, -0.43545002, -7.442253, 0, -2.2629158)
+
+[node name="PropTreeFir2!1798169565_994" type="StaticBody3D" parent="Forest/Trees" unique_id=1633846993 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.41569233, 0.013261131, -0.8724393, 0.021744385, 1.016429, 0.02431369, 0.8722594, -0.03165821, 0.41517198, 0.5681839, 0, 3.02919)
+
+[node name="PropTreeOak1!1798169566_311" type="StaticBody3D" parent="Forest/Trees" unique_id=129281321 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.36173546, -0.023424858, -0.88690704, 0.021369554, 0.9724966, -0.016196137, 0.8869496, -0.013877021, 0.36210832, -1.6025391, 0, 4.5698547)
+
+[node name="PropTreeFir2!1798169567_394" type="StaticBody3D" parent="Forest/Trees" unique_id=818857883 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(1.0256482, 0.03793485, -0.15101264, -0.035894692, 1.0908132, 0.003715736, 0.15105037, 0.0016325716, 1.0262749, 5.418251, 0, 6.4595575)
+
+[node name="PropTreeOak3!1798169568_045" type="StaticBody3D" parent="Forest/Trees" unique_id=979855409 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(0.8811786, 0.0073694424, 0.52759194, -0.005206898, 1.098296, -0.00471873, -0.5276112, 0.0014690359, 0.881193, 8.853519, 7.6293945e-06, 2.0883856)
+
+[node name="PropTreeOak2!1798169568_695" type="StaticBody3D" parent="Forest/Trees" unique_id=1280521213 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(0.9926903, -0.036947977, 0.06306714, 0.033774853, 1.0831172, 0.0035422035, -0.06315117, -0.001516635, 0.9932637, 5.2410316, 0, -1.0815814)
+
+[node name="PropTreeFir2!1798169569_694" type="StaticBody3D" parent="Forest/Trees" unique_id=1334667055 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.901775, -0.0017220868, -0.19947396, 0.00075919676, 1.0404787, -0.0036452329, 0.19947839, 0.0038250103, 0.9017689, 6.8412476, 0, -5.2793093)
+
+[node name="PropTreeFir2!1798169570_695" type="StaticBody3D" parent="Forest/Trees" unique_id=1419412062 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.5474928, -0.042232342, -0.8622806, 0.018268926, 1.0917728, -0.035201788, 0.862992, 0.003680672, 0.5477867, -7.7917557, 0, 1.7033397)
+
+[node name="PropTreeOak1!1798169571_128" type="StaticBody3D" parent="Forest/Trees" unique_id=2012784957 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.56226856, -0.032215413, -0.84679765, 0.011404341, 1.0067825, -0.031467754, 0.84734523, 0.007826827, 0.5623287, -6.019619, 7.6293945e-06, 3.9021387)
+
+[node name="PropTreeOak2!1798169573_544" type="StaticBody3D" parent="Forest/Trees" unique_id=1438572446 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(-0.9703864, 0.007339549, -0.22160733, 0.002038392, 1.025475, 0.023056919, 0.2217124, 0.022695519, -0.9701385, -11.494167, -1.5258789e-05, 10.88732)
+
+[node name="PropBgTreeOak4!1798169573_91" type="Node3D" parent="Forest/Trees" unique_id=18036454 instance=ExtResource("4_mum1c")]
+transform = Transform3D(-0.68347275, 0.03909867, 0.7800702, 0.032495607, 0.9805685, -0.026507722, -0.7804894, 0.0065872655, -0.68420935, -16.975399, -7.6293945e-06, 6.1776557)
+
+[node name="PropTreeOak1!1798169574_277" type="StaticBody3D" parent="Forest/Trees" unique_id=1149252708 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-0.946095, -0.021020431, 0.123160146, -0.023930091, 1.0297253, -0.033166226, -0.12237058, -0.038850002, -0.94571376, -14.760258, -7.6293945e-06, 7.3992825)
+
+[node name="PropTreeOak2!1798169574_877" type="StaticBody3D" parent="Forest/Trees" unique_id=657242193 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(-0.53601664, -0.018320309, -0.73075235, 0.010008691, 1.0452939, -0.027026117, 0.7308563, -0.027751029, -0.53557026, -14.594833, 0, -0.94637907)
+
+[node name="PropTreeFir2!1798169575_727" type="StaticBody3D" parent="Forest/Trees" unique_id=1989527805 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.45915607, 0.018542983, -0.95474017, -0.026180364, 0.98347485, 0.009566443, 0.95459014, 0.018053412, 0.4594906, -14.080147, -7.6293945e-06, -11.8742895)
+
+[node name="PropTreeFir2!1798169576_027" type="StaticBody3D" parent="Forest/Trees" unique_id=1072239251 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.46894762, -0.0073140985, -0.92477477, -0.0024061615, 0.9103535, -0.008120367, 0.92480916, -0.0013402463, -0.46895134, -8.297485, -7.6293945e-06, -13.499441)
+
+[node name="PropTreeOak3!1798169576_344" type="StaticBody3D" parent="Forest/Trees" unique_id=2012831326 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-0.36358753, 0.017980078, 0.96053976, 0.025616294, 1.0199803, -0.009654203, -0.9603687, 0.020399233, -0.3639098, -5.409477, 0, -11.197322)
+
+[node name="PropBgTreeOak4!1798169576_91" type="Node3D" parent="Forest/Trees" unique_id=1090649762 instance=ExtResource("4_mum1c")]
+transform = Transform3D(-1.0658385, 0.01684991, -0.019626603, 0.016685791, 1.0815349, -0.004077035, 0.019560542, -0.0044468474, -1.06596, -10.881535, -7.6293945e-06, -11.85803)
+
+[node name="PropTreeOak1!1798169577_36" type="StaticBody3D" parent="Forest/Trees" unique_id=389770213 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.8679825, -0.012290534, -0.38311478, 0.0061797975, 0.9221458, -0.017308956, 0.38327357, 0.012965397, 0.86790204, 2.8395233, 0, -13.532243)
+
+[node name="PropTreeOak1!1798169577_694" type="StaticBody3D" parent="Forest/Trees" unique_id=980545425 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-1.0883636, 0.0294439, -0.076758504, 0.031969707, 0.98910564, 0.008352394, 0.07697185, 0.0055117947, -1.0888162, 7.563347, -7.6293945e-06, -11.414786)
+
+[node name="PropTreeOak1!1798169578_094" type="StaticBody3D" parent="Forest/Trees" unique_id=360498382 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-0.5253796, -0.041630805, 0.837034, -0.032853704, 0.9629868, 0.029813137, -0.83747923, -0.011660834, -0.5262698, 6.231144, -7.6293945e-06, -9.021814)
+
+[node name="PropBgTreeOak4!1798169578_494" type="Node3D" parent="Forest/Trees" unique_id=629050056 instance=ExtResource("4_mum1c")]
+transform = Transform3D(0.88474804, 0.009303693, -0.38279995, -0.0054375217, 1.0611517, 0.00871649, 0.38285467, -0.0064290413, 0.8847455, 14.922691, 0, -8.880845)
+
+[node name="PropTreeOak3!1798169578_878" type="StaticBody3D" parent="Forest/Trees" unique_id=192617833 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-1.0350066, 0.008737339, -0.06296568, 0.011152155, 0.9012492, -0.017820591, 0.062780015, -0.01605074, -1.0349021, 11.502857, -1.5258789e-05, -5.0684295)
+
+[node name="PropTreeOak1!1798169579_477" type="StaticBody3D" parent="Forest/Trees" unique_id=385208157 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.57944554, -0.009151772, 0.8534387, -0.033281896, 1.0409964, 0.033536274, -0.85283756, -0.046842784, 0.57854515, 13.511803, 0, -8.273646)
+
+[node name="PropTreeOak3!1798169579_844" type="StaticBody3D" parent="Forest/Trees" unique_id=1913821374 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-0.2737889, -0.021489926, 1.0642853, 0.019873658, 0.91561145, 0.031728756, -1.0644121, 0.022623055, -0.27316388, 15.831612, 0, -1.2083155)
+
+[node name="PropTreeOak1!1798169580_161" type="StaticBody3D" parent="Forest/Trees" unique_id=286572983 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-1.0007083, -0.027671708, -0.060278196, -0.027859064, 1.0327733, 0.015894905, 0.059821695, 0.018066805, -1.0009425, 12.643349, -7.6293945e-06, 1.098952)
+
+[node name="PropTreeFir2!1798169580_445" type="StaticBody3D" parent="Forest/Trees" unique_id=1656798459 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.99434423, 0.018601425, 0.0188551, 0.01822174, 0.99058425, -0.023564048, -0.019288937, -0.023124635, -0.9942403, 16.405563, -7.6293945e-06, 4.7152996)
+
+[node name="PropTreeFir2!1798169580_811" type="StaticBody3D" parent="Forest/Trees" unique_id=518125041 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.11704592, -0.019922772, 0.9582616, 0.006075638, 0.9642904, 0.020834113, -0.9584499, 0.00854563, -0.11689085, 16.1081, -7.6293945e-06, 8.061786)
+
+[node name="PropTreeOak1!1798169581_161" type="StaticBody3D" parent="Forest/Trees" unique_id=1440437233 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.7577088, -0.01631953, 0.72464895, 0.027513046, 0.954857, -0.0028528257, -0.724348, 0.019197362, 0.75791514, 16.101295, 0, 11.509771)
+
+[node name="PropBgTreeOak4!1798169581_578" type="Node3D" parent="Forest/Trees" unique_id=410749501 instance=ExtResource("4_mum1c")]
+transform = Transform3D(-0.28220636, -0.016528638, 1.0361778, -0.03650962, 0.91103584, 0.010231447, -1.0357174, -0.027610894, -0.28269243, 12.274261, 0, 9.340523)
+
+[node name="PropTreeOak2!1798169582_095" type="StaticBody3D" parent="Forest/Trees" unique_id=1321218245 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(-0.975749, 0.017075218, -0.29075384, 0.026845695, 0.9772672, -0.027868852, 0.29005724, -0.03300827, -0.97551304, 7.8320007, -7.6293945e-06, 12.385453)
+
+[node name="PropTreeOak3!1798169582_678" type="StaticBody3D" parent="Forest/Trees" unique_id=1030352521 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(0.93136597, 0.023750383, 0.5065384, -0.0278023, 1.054099, 0.0011308512, -0.50633854, -0.014192242, 0.93167156, 3.9267235, 0, 11.781282)
+
+[node name="PropTreeOak1!1798169583_045" type="StaticBody3D" parent="Forest/Trees" unique_id=2040196940 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.104418054, 0.031868584, 0.90446496, 0.009561092, 0.96337044, -0.031416282, -0.9049157, 0.013856019, 0.10403411, 1.4985886, -7.6293945e-06, 14.680679)
+
+[node name="PropTreeOak3!1798169583_429" type="StaticBody3D" parent="Forest/Trees" unique_id=535735302 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-0.9836678, 0.034508266, 0.40163764, 0.03167207, 0.9567732, -0.02379887, -0.40221646, -0.009054025, -0.9841262, -4.1119576, -7.6293945e-06, 12.391114)
+
+[node name="PropTreeOak1!1798169583_828" type="StaticBody3D" parent="Forest/Trees" unique_id=1283897620 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.68965167, 2.6138297e-05, -0.7729069, -0.032862466, 0.91533697, -0.029283047, 0.7722079, 0.038930196, 0.68902963, 1.0138626, -7.6293945e-06, 11.097344)
+
+[node name="PropTreeOak3!1798169584_194" type="StaticBody3D" parent="Forest/Trees" unique_id=1853879393 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-0.5572883, -0.031831007, -0.91331017, -0.008699769, 1.0296948, -0.033433314, 0.91386735, -0.00960855, -0.5572668, -5.8280983, -7.6293945e-06, 9.956495)
+
+[node name="PropTreeFir2!1798169584_595" type="StaticBody3D" parent="Forest/Trees" unique_id=519247127 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.7099813, 0.017505167, -0.5703056, -0.0038176428, 0.9621067, 0.021698726, 0.57053345, -0.015345922, 0.70984304, -9.584049, 0, 14.94561)
+
+[node name="PropTreeOak2!1798169585_445" type="StaticBody3D" parent="Forest/Trees" unique_id=1199082622 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(-0.637623, -0.04564047, 0.74342686, -0.025386669, 1.0748881, 0.033013232, -0.7441562, 0.0024371108, -0.63812435, -12.452011, 0, 3.3421912)
+
+[node name="PropTreeOak2!1798169585_878" type="StaticBody3D" parent="Forest/Trees" unique_id=81032766 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(0.99349827, 0.0102542415, 0.13661873, -0.0085750315, 1.0584397, -0.008955397, -0.13669506, 0.008130631, 0.99350536, -12.256622, -7.6293945e-06, -5.0214505)
+
+[node name="PropTreeFir2!1798169586_328" type="StaticBody3D" parent="Forest/Trees" unique_id=592241626 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.20851512, 0.018104823, -0.91616625, 0.0034977773, 1.0487881, 0.017429736, 0.91630316, -0.008123466, 0.20841743, -16.29073, 7.6293945e-06, -10.085234)
+
+[node name="PropTreeFir2!1798169587_061" type="StaticBody3D" parent="Forest/Trees" unique_id=1799154800 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.57531124, 0.009526122, 0.8353407, -0.02486252, 1.0307553, 0.0057474193, -0.83502316, -0.024127103, 0.5753588, -5.186161, -7.6293945e-06, -15.708399)
+
+[node name="PropTreeFir2!1798169587_528" type="StaticBody3D" parent="Forest/Trees" unique_id=1249916970 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.5926533, 0.0016941112, 0.7114989, -0.022139901, 1.0296516, -0.020422533, -0.711156, -0.03346721, -0.5923033, -10.845051, -7.6293945e-06, -15.9359865)
+
+[node name="PropTreeOak3!1798169588_144" type="StaticBody3D" parent="Forest/Trees" unique_id=1889110864 instance=ExtResource("19_jk6f4")]
+transform = Transform3D(-0.9437137, 0.031878583, 0.18966866, 0.032704413, 1.0862352, 0.019454679, -0.18895002, 0.028792985, -0.9439357, -14.597099, -1.5258789e-05, -14.890753)
+
+[node name="PropTreeFir2!1798169589_394" type="StaticBody3D" parent="Forest/Trees" unique_id=766120235 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.97943854, 0.0005158949, 0.057761434, 0.00021100842, 1.0408943, -0.0046818024, -0.0577631, -0.0049451976, -0.9794274, 13.303844, -1.5258789e-05, -15.312017)
+
+[node name="PropTreeFir2!1798169590_012" type="StaticBody3D" parent="Forest/Trees" unique_id=1900813787 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.43716076, 0.0068305917, -0.9071817, 0.022804826, 0.9141811, -0.0026409393, 0.9069262, -0.019694738, -0.4372175, 16.015533, -7.6293945e-06, -13.321043)
+
+[node name="PropTreeFir2!1798169590_395" type="StaticBody3D" parent="Forest/Trees" unique_id=181633938 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(0.41962096, -0.028320557, -0.96218693, 0.011443152, 1.0496194, -0.025908682, 0.9625356, -0.00013200147, 0.41977698, 12.553696, 0, -13.552269)
+
+[node name="PropTreeOak1!1798169591_978" type="StaticBody3D" parent="Forest/Trees" unique_id=1007282597 instance=ExtResource("17_t5kws")]
+transform = Transform3D(-0.039468933, -0.0057740835, -1.0300732, -0.023080599, 0.96860737, -0.005262115, 1.029833, 0.021487117, -0.039596077, 16.973228, -7.6293945e-06, -4.5402856)
+
+[node name="PropTreeFir2!1798169595_809" type="StaticBody3D" parent="Forest/Trees" unique_id=433929961 instance=ExtResource("6_bk0k0")]
+transform = Transform3D(-0.69924015, -0.040031895, 0.5773777, -0.026193192, 1.0173936, 0.024316872, -0.5778858, 0.0023242012, -0.69972754, 0.17013931, 7.6293945e-06, -14.731396)
+
+[node name="PropTreeOak1!1798169596_829" type="StaticBody3D" parent="Forest/Trees" unique_id=299528245 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.01217309, 0.00038699276, -0.9867348, 0.018974284, 0.9816384, 0.000622998, 0.98655236, -0.018884547, 0.01216336, 1.4414635, 0, -17.80368)
+
+[node name="PropTreeOak2!1798169597_413" type="StaticBody3D" parent="Forest/Trees" unique_id=708577903 instance=ExtResource("18_vxhd0")]
+transform = Transform3D(-0.60468453, -0.0020566771, -0.8930895, -0.03553599, 0.9984765, 0.021381408, 0.89238495, 0.03836708, -0.60431045, 9.673401, 0, -17.527515)
+
+[node name="PropBgTreeOak4!1798169598_312" type="Node3D" parent="Forest/Trees" unique_id=333370320 instance=ExtResource("4_mum1c")]
+transform = Transform3D(0.17218007, -0.021091823, -0.898588, 0.007277121, 1.016231, -0.017940182, 0.8987591, -0.0041875993, 0.17229255, -12.151016, -7.6293945e-06, -18.042969)
+
+[node name="PropTreeOak1!1798169598_712" type="StaticBody3D" parent="Forest/Trees" unique_id=391358726 instance=ExtResource("17_t5kws")]
+transform = Transform3D(0.3350612, 0.0007795501, -0.9107948, -0.007819187, 0.99389446, -0.0020655107, 0.9107616, 0.008246122, 0.3350557, -8.61161, 0, -17.145567)
+
+[node name="PropBgTreeOak4!1798169599_546" type="Node3D" parent="Forest/Trees" unique_id=1938450813 instance=ExtResource("4_mum1c")]
+transform = Transform3D(-0.79588044, -0.026152777, 0.48216054, -0.019159786, 0.99904466, 0.015385514, -0.48239514, 0.0034681112, -0.7961045, 15.000885, 0, -17.044004)
+
+[editable path="TreeBig/PropTreeBigBase"]

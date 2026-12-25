@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bc05l66n7vx1l"]
+
+[ext_resource type="Shader" uid="uid://b8548h0j18eiq" path="res://Shaders/WorldUvClipAlpha.gdshader" id="1_jlfle"]
+[ext_resource type="Texture2D" uid="uid://dscqyv8s0l3oi" path="res://Textures/fx-floor-trees.png" id="2_jlfle"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jlfle")
+shader_parameter/albedo = ExtResource("2_jlfle")
+shader_parameter/uvScale = 0.025
+shader_parameter/alphaClip = 0.5

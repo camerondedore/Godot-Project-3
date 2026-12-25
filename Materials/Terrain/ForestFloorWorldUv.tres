@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cwp147gw35tkm"]
+
+[ext_resource type="Shader" uid="uid://b4eprtm05ri6q" path="res://Shaders/WorldUv.gdshader" id="1_cyh8j"]
+[ext_resource type="Texture2D" uid="uid://csudi0srpgusb" path="res://Textures/grass-forest-floor.png" id="2_cyh8j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cyh8j")
+shader_parameter/albedo = ExtResource("2_cyh8j")
+shader_parameter/uvScale = 0.03

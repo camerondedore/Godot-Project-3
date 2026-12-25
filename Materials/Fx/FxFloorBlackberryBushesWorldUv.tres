@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://chkh18xnwmyv"]
+
+[ext_resource type="Shader" uid="uid://b8548h0j18eiq" path="res://Shaders/WorldUvClipAlpha.gdshader" id="1_tk1b6"]
+[ext_resource type="Texture2D" uid="uid://dvllpdn6dr14o" path="res://Textures/fx-floor-blackberry-bushes.png" id="2_d844q"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tk1b6")
+shader_parameter/albedo = ExtResource("2_d844q")
+shader_parameter/uvScale = 0.025
+shader_parameter/alphaClip = 0.5
