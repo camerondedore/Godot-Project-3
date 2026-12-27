@@ -49,6 +49,15 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Models/level-8-tree-wall.res",
 "save_to_file/path": "uid://dveeiqwkf27g4"
+},
+"level-8-tree-wall_level-8-tree-wall-2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 2,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Models/level-8-tree-wall-2.res",
+"save_to_file/path": "uid://cpjw1wi7pgiql"
 }
 }
 }

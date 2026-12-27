@@ -9,6 +9,5 @@ alpha_antialiasing_mode = 0
 cull_mode = 2
 albedo_texture = ExtResource("1_n10um")
 metallic_specular = 0.0
-backlight_enabled = true
-backlight = Color(1, 1, 1, 1)
+backlight = Color(0.3, 0.3, 0.3, 1)
 disable_receive_shadows = true

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bfhtfshvc6asl"]
+
+[ext_resource type="Texture2D" uid="uid://dvne2qbf2kban" path="res://Textures/background-forest-big-1.png" id="1_x77av"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_x77av")
+metallic_specular = 0.0
+backlight_enabled = true
+backlight = Color(0.6, 0.6, 0.6, 1)
+disable_receive_shadows = true

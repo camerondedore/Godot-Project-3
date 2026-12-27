@@ -17,6 +17,7 @@ public partial class ToolPropPainter : Node
 	float positionSpread = 0.2f,
 		yOffset = 0,
 		maxRotation = 2,
+		baseSize = 1.0f,
 		sizeVariation = 0.2f;
 	[Export]
 	bool uniformSize = false,
@@ -185,7 +186,7 @@ public partial class ToolPropPainter : Node
 			(GD.Randf() - 0.5f) * 2 * maxRotation);
 
 		// get size spread
-		var xzSpread = 1 + (GD.Randf() - 0.5f) * sizeVariation;
+		var xzSpread = baseSize * (1 + (GD.Randf() - 0.5f) * sizeVariation);
 		var sizeSpread = new Vector3(xzSpread, 1 + (GD.Randf() - 0.5f) * sizeVariation, xzSpread);
 
 		if(uniformSize == true)
