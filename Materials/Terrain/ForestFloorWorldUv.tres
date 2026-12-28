@@ -7,4 +7,4 @@
 render_priority = 0
 shader = ExtResource("1_cyh8j")
 shader_parameter/albedo = ExtResource("2_cyh8j")
-shader_parameter/uvScale = 0.03
+shader_parameter/uvScale = 0.025
