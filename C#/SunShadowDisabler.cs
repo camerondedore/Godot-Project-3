@@ -24,7 +24,14 @@ public partial class SunShadowDisabler : Node, IActivatable
 
             if(wasActivated)
             {
-                Activate();
+                if(oldLightEnergy == -1f)
+                {
+                    oldLightEnergy = sunLight.LightEnergy;
+                }
+
+                sunLight.shadowOffForLevel = true;
+                sunLight.ShadowEnabled = false;
+                sunLight.LightEnergy = newLightEnergy;
             }
         }
     }

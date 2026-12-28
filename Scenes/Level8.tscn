@@ -102,6 +102,7 @@
 [ext_resource type="PackedScene" uid="uid://cretsril7ivwi" path="res://Prefabs/Player Bow Targets/PropBlock5m.tscn" id="77_si2ts"]
 [ext_resource type="PackedScene" uid="uid://t38jhtnggb6y" path="res://Prefabs/FX/DecalDirtScrape.tscn" id="81_kkibe"]
 [ext_resource type="Script" uid="uid://c3xcn1d4ecu18" path="res://C#/SunShadowDisabler.cs" id="83_kgrck"]
+[ext_resource type="PackedScene" uid="uid://bfyxyrhyxktsr" path="res://Prefabs/FX/FxLightShaftNight.tscn" id="91_ybceq"]
 [ext_resource type="Script" uid="uid://bsxmbl2e2kfbk" path="res://C#/DamageArea.cs" id="100_uvj3m"]
 [ext_resource type="AudioStream" uid="uid://dxnxfhrr70g8f" path="res://Audio/fall-damage.wav" id="101_kgrck"]
 [ext_resource type="Script" uid="uid://cyrkj54ahryr4" path="res://C#/Common/AudioTools3d.cs" id="102_ybceq"]
@@ -1397,7 +1398,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 51.63502, 2
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 36.83502, 36.9, -572.0653)
 
 [node name="PropStreetLight26" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Torches" unique_id=997846073 instance=ExtResource("23_ybjrb")]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 30.185019, 35.9, -607.61536)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 30.185019, 35.9, -608.61536)
 lit = false
 
 [node name="PropStreetLight27" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Torches" unique_id=956038706 instance=ExtResource("23_ybjrb")]
@@ -1548,6 +1549,10 @@ skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/Prop
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -4.5, 4, -91.95001)
 skeleton = NodePath("")
 
+[node name="PropTreeBigBaseLod29" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=794617013 instance=ExtResource("63_r74ty")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -45.46925, 4, -92.09421)
+skeleton = NodePath("")
+
 [node name="PropTreeBigBaseLod9" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=1282397341 instance=ExtResource("63_r74ty")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -10, -91.95001)
 skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/PropTreeBigLarge3")
@@ -1563,18 +1568,6 @@ skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/Prop
 [node name="PropTreeBigBaseLod12" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=1066222881 instance=ExtResource("63_r74ty")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 74.7, -35, -68.899994)
 skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/PropTreeBigLarge5")
-
-[node name="PropTreeBigBaseLod13" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=1215617615 instance=ExtResource("63_r74ty")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.55, -25, -95.94998)
-skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/PropTreeBigLarge6")
-
-[node name="PropTreeBigBaseLod14" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=1547972274 instance=ExtResource("63_r74ty")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.7, 0, -110.95001)
-skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/PropTreeBigLarge")
-
-[node name="PropTreeBigBaseLod15" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=532904849 instance=ExtResource("63_r74ty")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 42.3, -10, -110.95001)
-skeleton = NodePath("../../../../NavigationRegion3D/NavProps/Trees/TreesBig/PropTreeBigLargeHoleHi")
 
 [node name="PropTreeBigBaseLod17" parent="Map/OccluderInstance3D/Props/Trees/TreesBigLod" unique_id=1238399065 instance=ExtResource("63_r74ty")]
 transform = Transform3D(0.5885272, 0, 0.8084774, 0, 1, 0, -0.8084774, 0, 0.5885272, -76.00114, -50, -358.7394)
@@ -2753,88 +2746,88 @@ transform = Transform3D(0.6373196, -0.010689577, -0.71992546, 0.04774988, 0.9599
 [node name="PropBgTreeFir1!1798432885_413" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=442524211 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.3984742, 0.03533232, 0.99073434, -0.0041858032, 1.0677013, -0.039760705, -0.99135524, -0.018709945, -0.39805672, -49.94538, -49.999992, -554.0844)
 
-[node name="PropBgTreeFir1!1798434112_929" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=166169257 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434112_929" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=166169257 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.85877466, 0.012053998, 0.32573462, -0.014878425, 0.91841894, 0.005239215, -0.32561782, -0.0101743825, 0.85884327, 19.727331, -50, -408.82202)
 
-[node name="PropBgTreeFir1!1798434113_661" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=2139147975 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434113_661" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=2139147975 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.96262616, 0.024804236, 0.2058879, -0.030321814, 0.98396915, 0.023226082, -0.20514792, -0.029045023, 0.9626655, 35.446396, -50.000004, -408.83127)
 
-[node name="PropBgTreeFir1!1798434115_06" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=2061230975 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434115_06" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=2061230975 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.9304325, -0.022040932, 0.04744901, 0.023399737, 0.93123794, -0.0262708, -0.04679384, 0.027420793, 0.9303227, -30.310915, -50, -422.8304)
 
-[node name="PropBgTreeFir1!1798434118_008" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=371503080 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434118_008" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=371503080 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.8616902, -0.010505332, -0.3615967, -0.008711391, 0.9344816, -0.006389767, 0.36164436, -0.0025210045, -0.86173064, -55.324257, -49.999996, -396.532)
 
-[node name="PropBgTreeFir1!1798434118_974" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=985267903 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434118_974" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=985267903 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.84116304, 0.05168706, -0.4105301, 0.046617754, 0.9359968, 0.022326728, 0.41113657, -0.00038143952, -0.8424537, -63.667103, -50.000008, -419.58813)
 
-[node name="PropBgTreeFir1!1798434120_608" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=81376994 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434120_608" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=81376994 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.96348566, 0.018752143, -0.51629275, 0.03875368, 1.0920835, -0.032655336, 0.5151776, -0.047080528, -0.9631146, -31.953674, -50, -503.80334)
 
-[node name="PropBgTreeFir1!1798434122_757" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1170736599 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434122_757" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1170736599 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-1.0742521, -0.027071092, 0.07111007, -0.025076978, 1.0762088, 0.030869784, -0.07183754, 0.029136818, -1.0741497, -50.33016, -49.999996, -454.89255)
 
-[node name="PropBgTreeFir1!1798434125_191" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=778603055 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434125_191" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=778603055 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.11716732, -0.0015143144, -1.043735, -0.021922788, 1.0500628, 0.00093750696, 1.0435059, 0.02189051, -0.11717335, -4.812986, -50, -470.97906)
 
-[node name="PropBgTreeFir1!1798434131_293" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1041517225 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434131_293" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1041517225 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.9591525, 0.051936105, 0.3191624, -0.048827745, 1.0108591, -0.017755318, -0.3196527, 0.0014286577, 0.96039355, 22.210281, -50, -503.50613)
 
-[node name="PropBgTreeFir1!1798434133_94" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1863427914 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434133_94" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1863427914 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.38671258, -0.026321007, 0.86207265, 0.0033391581, 0.94480133, 0.027349005, -0.8624678, -0.008143867, 0.38664126, -6.0998116, -50.000008, -531.53394)
 
-[node name="PropBgTreeFir1!1798434135_506" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=220794051 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434135_506" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=220794051 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.91732997, -0.010204158, 0.5250816, -0.013330704, 1.0560359, 0.0438115, -0.52501154, -0.044643372, 0.91634, -50.67347, -49.999996, -495.9323)
 
-[node name="PropBgTreeFir1!1798434136_506" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=951519352 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434136_506" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=951519352 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.46852967, -0.031044295, 0.94131535, 0.021335497, 1.0514392, 0.024056632, -0.9415854, 0.008377156, 0.46894035, -67.16728, -50, -484.33118)
 
-[node name="PropBgTreeFir1!1798434138_122" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1889299368 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434138_122" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1889299368 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.77802026, -0.0112894215, 0.47619772, -0.024789186, 0.91172147, -0.018886445, -0.47568607, -0.029047383, -0.7778729, -65.16206, -49.999996, -513.29395)
 
-[node name="PropBgTreeFir1!1798434138_921" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1182249449 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434138_921" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1182249449 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.81649214, 0.027019868, -0.51970965, 0.033887498, 0.9676418, -0.0029311008, 0.519307, -0.020661086, -0.8169338, -79.34072, -50, -526.29614)
 
-[node name="PropBgTreeFir1!1798434145_572" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=296275841 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434145_572" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=296275841 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.7933304, -0.023462424, -0.7387913, -0.0033912451, 1.0838714, -0.030779833, 0.7391559, -0.02020924, -0.7930802, -43.52829, -50.000004, -573.173)
 
-[node name="PropBgTreeFir1!1798434147_155" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=173267387 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434147_155" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=173267387 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.4081649, 0.017002994, -0.82110107, 0.016393945, 0.91690147, 0.010837446, 0.8211134, -0.009854432, -0.40837514, -57.83287, -50, -598.72766)
 
-[node name="PropBgTreeFir1!1798434148_523" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=242146835 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434148_523" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=242146835 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.9115265, -0.041032396, 0.49401885, 0.032423694, 1.0367625, 0.02628604, -0.4946584, -0.007654672, 0.9120709, -29.541443, -49.999996, -579.9999)
 
-[node name="PropBgTreeFir1!1798434149_056" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=756044694 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434149_056" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=756044694 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.5300497, 0.018467601, -0.7639412, -0.010244109, 0.92981654, 0.015369762, 0.7640958, -0.00034498994, 0.53014857, -15.944974, -49.999996, -582.27905)
 
-[node name="PropBgTreeFir1!1798434151_036" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1879205310 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434151_036" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1879205310 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.9180159, 0.00029711798, 0.14694954, -0.0031187613, 0.9295309, 0.017603945, -0.14691676, -0.017875608, 0.9178471, 25.805414, -50, -572.40015)
 
-[node name="PropBgTreeFir1!1798434156_726" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=203945029 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434156_726" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=203945029 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.9597725, 0.052728947, -0.18574731, 0.050398834, 0.9775549, 0.017087854, 0.18639304, 0.007189977, -0.9610679, 53.32702, -50, -598.34515)
 
-[node name="PropBgTreeFir1!1798434158_674" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1032153040 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434158_674" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1032153040 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.55155134, -0.024511393, 0.7722941, 0.011200637, 0.9490169, 0.022121107, -0.7726019, -0.003740217, 0.5516523, 43.15118, -50, -619.5217)
 
-[node name="PropBgTreeFir1!1798434162_256" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1095541019 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434162_256" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1095541019 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.7641688, -0.03047247, -0.596887, -0.013729189, 0.96950984, -0.031918846, 0.5975066, -0.016695265, -0.76410985, 29.65033, -50, -658.646)
 
-[node name="PropBgTreeFir1!1798434164_571" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1112582053 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434164_571" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1112582053 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.20583403, 0.039770357, 1.0262978, -0.054056685, 1.0456737, -0.029679606, -1.0256445, -0.04713091, 0.2075294, 68.901085, -50, -674.747)
 
-[node name="PropBgTreeFir1!1798434169_272" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1201704077 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434169_272" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1201704077 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.6869805, 0.016918411, -0.58211136, 0.017747633, 0.89919436, 0.047079, 0.5820866, -0.047383312, 0.6855742, -42.77378, -50, -659.51544)
 
-[node name="PropBgTreeFir1!1798434171_088" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=323194875 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434171_088" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=323194875 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.8841323, -0.06742042, -0.5257024, -0.04858818, 1.0284549, -0.050181404, 0.52777624, -0.018261192, -0.88527805, -54.48491, -49.999996, -585.6077)
 
-[node name="PropBgTreeFir1!1798434171_888" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=977574462 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434171_888" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=977574462 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.67051435, -0.020449026, -0.7926272, -0.05355781, 1.0368475, 0.018556971, 0.79108, 0.052864328, -0.6705694, -71.525375, -50.000004, -590.96)
 
-[node name="PropBgTreeFir1!1798434179_076" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1187261638 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434179_076" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1187261638 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(0.6674903, -0.015204551, -0.7035513, -0.006417621, 0.969529, -0.027041314, 0.70368636, 0.023264568, 0.66711557, 11.952573, -50, -403.52182)
 
-[node name="PropBgTreeFir1!1798434180_543" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1743779425 instance=ExtResource("67_yb2u7")]
+[node name="PropBgTreeFir1!1798434180_543" parent="Map/OccluderInstance3D/Props/Trees/Fir1" unique_id=1743779425 instance=ExtResource("67_yb2u7")]
 transform = Transform3D(-0.5163288, 0.0021047879, -0.8924358, -0.0060278624, 1.0310044, 0.0059190877, 0.89241785, 0.008181724, -0.51629925, -11.882689, -50, -404.72928)
 
 [node name="Fir2" type="Node3D" parent="Map/OccluderInstance3D/Props/Trees" unique_id=402316160]
@@ -3199,6 +3192,35 @@ surface_material_override/0 = ExtResource("22_itxe5")
 
 [node name="FxFireflies" parent="Map/Fx" unique_id=1696571297 instance=ExtResource("75_c1irp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3663306, 2.3438303, -12.167596)
+
+[node name="FxLightShaftNight" parent="Map/Fx" unique_id=784226744 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-5.7463064, -9.455184, -2.2424095, -2.5597374, 17.320509, -2.3869944, 3.0704572, -3.2556822, -6.186587, -70.30903, 70.107574, -435.56818)
+
+[node name="FxLightShaftNight2" parent="Map/Fx" unique_id=1245398489 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-3.2836037, -10.400702, -1.2813768, -1.462707, 19.052559, -1.3639967, 1.754547, -3.581251, -3.5351925, -29.872286, 79.65427, -458.30283)
+
+[node name="FxLightShaftNight3" parent="Map/Fx" unique_id=390125648 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-4.9254055, -9.455184, -1.9220653, -2.1940606, 17.320509, -2.0459952, 2.6318204, -3.2556825, -5.3027887, -68.18535, 70.107574, -494.06995)
+visible = false
+
+[node name="FxLightShaftNight4" parent="Map/Fx" unique_id=2089444443 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-4.1045046, -9.455184, -1.601721, -1.8283838, 17.320509, -1.7049958, 2.1931837, -3.255682, -4.4189906, 6.6645737, 70.107574, -519.6872)
+
+[node name="FxLightShaftNight5" parent="Map/Fx" unique_id=553909010 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-6.5672073, -9.455184, -2.5627537, -2.925414, 17.320509, -2.7279932, 3.5090938, -3.255682, -7.070385, 44.770447, 75.44156, -548.0941)
+
+[node name="FxLightShaftNight6" parent="Map/Fx" unique_id=308345507 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-4.9254055, -9.455184, -1.9220653, -2.1940606, 17.320509, -2.0459952, 2.6318204, -3.2556825, -5.3027887, 31.457905, 75.44156, -552.0626)
+
+[node name="FxLightShaftNight7" parent="Map/Fx" unique_id=674645238 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-3.2836037, -9.455184, -1.2813768, -1.462707, 17.320509, -1.3639966, 1.7545469, -3.255682, -3.5351925, 50.328785, 72.63856, -477.36118)
+visible = false
+
+[node name="FxLightShaftNight8" parent="Map/Fx" unique_id=974567802 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-3.2836037, -9.455184, -1.2813768, -1.462707, 17.320509, -1.3639966, 1.7545469, -3.255682, -3.5351925, 19.796295, 78.466896, -625.95764)
+
+[node name="FxLightShaftNight9" parent="Map/Fx" unique_id=461606941 instance=ExtResource("91_ybceq")]
+transform = Transform3D(-2.4627028, -9.455184, -0.9610326, -1.0970303, 17.320509, -1.0229976, 1.3159102, -3.2556825, -2.6513944, 28.807095, 78.466896, -628.63184)
 
 [node name="Pickups" type="Node3D" parent="Map" unique_id=1459848419]
 
