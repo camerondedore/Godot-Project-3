@@ -38,7 +38,7 @@ public partial class Checkpoint : Area3D
         BodyEntered += TriggerCheckpoint;
 
         // disable checkpoints for 20 seconds
-        TurnOffCheckpoint(false);
+        TurnOffCheckpoint();
         startTime = EngineTime.timePassed + 20;
     }
 
@@ -77,19 +77,19 @@ public partial class Checkpoint : Area3D
 
         // start down time
         startTime = EngineTime.timePassed;
-        TurnOffCheckpoint(true);
+        savingLabel.Visible = true;
+        audio.PlaySound(saveSound, 0.05f);
+        TurnOffCheckpoint();
     }
 
 
 
-    void TurnOffCheckpoint(bool showLabel)
+    void TurnOffCheckpoint()
     {        
         saved = true;
         SetDeferred("monitoring", false);
         saveMesh.Visible = false;
         fxParticles.Emitting = false;
-        savingLabel.Visible = showLabel;
-        audio.PlaySound(saveSound, 0.05f);
     }
 
 

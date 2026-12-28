@@ -1,0 +1,7 @@
+[gd_resource type="PanoramaSkyMaterial" format=3 uid="uid://vhtbxhak0lr2"]
+
+[ext_resource type="Texture2D" uid="uid://dehhedjv72jro" path="res://Textures/Skybox/skybox-night-fog.png" id="1_vhmjh"]
+
+[resource]
+panorama = ExtResource("1_vhmjh")
+energy_multiplier = 1.25

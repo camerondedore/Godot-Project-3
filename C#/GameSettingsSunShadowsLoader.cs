@@ -4,7 +4,7 @@ using System;
 public partial class GameSettingsSunShadowsLoader : DirectionalLight3D
 {
 
-
+    public bool shadowOffForLevel = false;
 
 
 
@@ -31,6 +31,11 @@ public partial class GameSettingsSunShadowsLoader : DirectionalLight3D
 
     void UpdateSunShadowQuality(int value)
     {
+        if(shadowOffForLevel == true)
+        {
+            return;
+        }
+
         // turn shadow on or off
         if(value == 0)
         {

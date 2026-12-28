@@ -43,7 +43,7 @@ public partial class TriggerArea : Area3D, IActivatable
 
         if(saveToWorldData == true)
         {            
-            // save to pickups taken
+            // save to activated objects
             WorldData.data.ActivateObject(this);
         }
 

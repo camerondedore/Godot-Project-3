@@ -177,7 +177,7 @@ public partial class WorldData : Node
 
 
 
-    public void DectivateObject(Node objectToActivate)
+    public void DeactivateObject(Node objectToActivate)
     {
         // get data string
         var dataString = GetObjectDataString(objectToActivate);
