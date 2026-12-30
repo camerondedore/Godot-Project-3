@@ -21,7 +21,8 @@ public partial class AreaTeleport : Area3D
 
     public void Triggered(Node3D body)
     {
-        body.GlobalPosition = target.GlobalPosition;
+        var offset = body.GlobalPosition - GlobalPosition;
+        body.GlobalPosition = target.GlobalPosition + offset;
 
         if(oneTimeUse == true)
         {
