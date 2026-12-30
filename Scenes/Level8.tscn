@@ -1236,10 +1236,10 @@ surface_material_override/0 = ExtResource("18_54ecx")
 shape = SubResource("ConcavePolygonShape3D_vk2gx")
 
 [node name="PropTreeTopLadder" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Fabrications" unique_id=1489955743 instance=ExtResource("51_n24ds")]
-transform = Transform3D(0.60181504, 0, 0.79863554, 0, 1, 0, -0.79863554, 0, 0.60181504, -22.622135, 3.6, -421.47922)
+transform = Transform3D(0.60181504, 0, 0.79863554, 0, 1, 0, -0.79863554, 0, 0.60181504, -22.702, 3.6, -421.5394)
 
 [node name="PropTreeTopLadder2" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps/Fabrications" unique_id=875566457 instance=ExtResource("51_n24ds")]
-transform = Transform3D(0.60181504, 0, 0.79863554, 0, 1, 0, -0.79863554, 0, 0.60181504, -22.622135, 0.5999999, -421.47922)
+transform = Transform3D(0.60181504, 0, 0.79863554, 0, 1, 0, -0.79863554, 0, 0.60181504, -22.702, 0.5999999, -421.5394)
 
 [node name="MovingPlatforms" type="Node3D" parent="Map/OccluderInstance3D/NavigationRegion3D/NavProps" unique_id=1056760748]
 
