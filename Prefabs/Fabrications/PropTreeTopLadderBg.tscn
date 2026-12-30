@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://es4fwivb8vvg"]
+
+[ext_resource type="ArrayMesh" uid="uid://vmg55edmrron" path="res://Models/prop-tree-top-ladder-bg.res" id="1_1lrik"]
+[ext_resource type="Material" uid="uid://jp4py6t533b1" path="res://Materials/WoodOld.tres" id="2_aa6wp"]
+
+[node name="PropTreeTopLadderBg" type="Node3D" unique_id=1317623912]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=989862301]
+layers = 2
+gi_mode = 0
+mesh = ExtResource("1_1lrik")
+surface_material_override/0 = ExtResource("2_aa6wp")
