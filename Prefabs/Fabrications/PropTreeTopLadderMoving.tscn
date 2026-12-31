@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cl0mvodcciiyb"]
+
+[ext_resource type="ArrayMesh" uid="uid://bd8lby6m8x1gh" path="res://Models/prop-tree-top-ladder.res" id="1_xxitq"]
+[ext_resource type="AudioStream" uid="uid://dkq3inchc8mit" path="res://Audio/portcullis-opening.wav" id="2_llry2"]
+[ext_resource type="Script" uid="uid://cnu3bqo4g76yx" path="res://C#/MovingProp.cs" id="2_vl6yr"]
+[ext_resource type="Material" uid="uid://341ls220bti0" path="res://Materials/Wood.tres" id="3_gcy7l"]
+[ext_resource type="AudioStream" uid="uid://dsjxwjjje2p6j" path="res://Audio/portcullis-open.wav" id="3_vq3vf"]
+[ext_resource type="Material" uid="uid://bvcpecrb2yf5w" path="res://Materials/Metal.tres" id="4_d3csd"]
+[ext_resource type="Material" uid="uid://jp4py6t533b1" path="res://Materials/WoodOld.tres" id="5_dmavi"]
+[ext_resource type="Script" uid="uid://cyrkj54ahryr4" path="res://C#/Common/AudioTools3d.cs" id="8_xwaou"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7e2x"]
+size = Vector3(1.5, 0.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ky367"]
+size = Vector3(0.1, 3, 0.3)
+
+[node name="PropTreeTopLadderMoving" type="AnimatableBody3D" unique_id=897310574]
+collision_layer = 16
+script = ExtResource("2_vl6yr")
+openOffset = Vector3(0, -2.5, 0)
+openingSound = ExtResource("2_llry2")
+openSound = ExtResource("3_vq3vf")
+speed = 0.3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1449899734]
+layers = 2
+gi_mode = 2
+mesh = ExtResource("1_xxitq")
+surface_material_override/0 = ExtResource("5_dmavi")
+surface_material_override/1 = ExtResource("3_gcy7l")
+surface_material_override/2 = ExtResource("4_d3csd")
+
+[node name="StepCollider" type="CollisionShape3D" parent="." unique_id=203026094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15000004, -7.450581e-09)
+shape = SubResource("BoxShape3D_f7e2x")
+
+[node name="StepCollider2" type="CollisionShape3D" parent="." unique_id=1010159846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1500001, -7.450581e-09)
+shape = SubResource("BoxShape3D_f7e2x")
+
+[node name="StepCollider3" type="CollisionShape3D" parent="." unique_id=386686682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.15, -7.450581e-09)
+shape = SubResource("BoxShape3D_f7e2x")
+
+[node name="LegCollider" type="CollisionShape3D" parent="." unique_id=587958890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.99999994, -7.450581e-09)
+shape = SubResource("BoxShape3D_ky367")
+
+[node name="LegCollider2" type="CollisionShape3D" parent="." unique_id=1694294140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -0.99999994, -7.450581e-09)
+shape = SubResource("BoxShape3D_ky367")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=1475767049]
+stream = ExtResource("2_llry2")
+unit_size = 5.0
+max_distance = 40.0
+area_mask = 1
+attenuation_filter_cutoff_hz = 20500.0
+script = ExtResource("8_xwaou")
