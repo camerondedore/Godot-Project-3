@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c7pmpau3vkjr2"]
+
+[ext_resource type="ArrayMesh" uid="uid://daqgeaplyoctx" path="res://Models/prop-tree-big-elevator-portcullis-frame.res" id="1_y21wu"]
+[ext_resource type="Material" uid="uid://341ls220bti0" path="res://Materials/Wood.tres" id="2_y21wu"]
+
+[node name="PropTreeBigElevatorPortcullisFrame" type="Node3D" unique_id=753516577]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1316792741]
+layers = 2
+gi_mode = 2
+mesh = ExtResource("1_y21wu")
+surface_material_override/0 = ExtResource("2_y21wu")

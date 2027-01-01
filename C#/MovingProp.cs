@@ -31,7 +31,7 @@ public partial class MovingProp : AnimatableBody3D, IActivatable, IAnimatableBod
 		audio = (AudioTools3d) GetNode("Audio");
 		
 		closedPosition = GlobalPosition;
-		openPosition = GlobalPosition + openOffset;
+		openPosition = ToGlobal(openOffset);
 
 		startedOpen = open;
 

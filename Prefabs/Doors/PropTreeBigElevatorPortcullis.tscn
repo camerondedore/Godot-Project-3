@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dh7fe7poirlvo"]
+
+[ext_resource type="ArrayMesh" uid="uid://2ivcgiralwdu" path="res://Models/prop-tree-big-elevator-portcullis.res" id="1_1l03t"]
+[ext_resource type="Script" uid="uid://cnu3bqo4g76yx" path="res://C#/MovingProp.cs" id="1_gl3af"]
+[ext_resource type="Material" uid="uid://bvcpecrb2yf5w" path="res://Materials/Metal.tres" id="4_cadev"]
+[ext_resource type="Material" uid="uid://341ls220bti0" path="res://Materials/Wood.tres" id="5_gl3af"]
+[ext_resource type="AudioStream" uid="uid://dkq3inchc8mit" path="res://Audio/portcullis-opening.wav" id="6_cadev"]
+[ext_resource type="Material" uid="uid://c45cw440y4anc" path="res://Materials/Trees/BarkEnds1.tres" id="6_v6hxh"]
+[ext_resource type="AudioStream" uid="uid://dsjxwjjje2p6j" path="res://Audio/portcullis-open.wav" id="7_gl3af"]
+[ext_resource type="Script" uid="uid://cyrkj54ahryr4" path="res://C#/Common/AudioTools3d.cs" id="8_v6hxh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vydhe"]
+size = Vector3(3, 0.45000002, 1.85)
+
+[node name="PropTreeBigElevatorPortcullis" type="AnimatableBody3D" unique_id=1221728884]
+script = ExtResource("1_gl3af")
+openOffset = Vector3(0, 0, 1.5)
+openingSound = ExtResource("6_cadev")
+openSound = ExtResource("7_gl3af")
+speed = 0.7
+open = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=964261408]
+layers = 2
+gi_mode = 2
+mesh = ExtResource("1_1l03t")
+surface_material_override/0 = ExtResource("5_gl3af")
+surface_material_override/1 = ExtResource("6_v6hxh")
+surface_material_override/2 = ExtResource("4_cadev")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=992602145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05000002, -0.575)
+shape = SubResource("BoxShape3D_vydhe")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=1276558854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+stream = ExtResource("6_cadev")
+unit_size = 5.0
+max_distance = 40.0
+area_mask = 1
+attenuation_filter_cutoff_hz = 20500.0
+script = ExtResource("8_v6hxh")
