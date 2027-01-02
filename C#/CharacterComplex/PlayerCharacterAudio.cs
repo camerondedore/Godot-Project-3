@@ -9,7 +9,8 @@ public partial class PlayerCharacterAudio : AudioTools3d
     [Export]
     AudioStream rangerBandageGatherSound,
         rangerBandageCraftSound,
-        fallDamageSound;
+        fallDamageSound,
+        jumpPadHitCancelSound;
     
 
 
@@ -30,5 +31,12 @@ public partial class PlayerCharacterAudio : AudioTools3d
     public void PlayFallDamageSound()
     {
         PlaySound(fallDamageSound, 0.1f);
-    }        
+    }
+
+
+
+    public void PlayJumpPadHitCancelSound()
+    {
+        PlaySound(jumpPadHitCancelSound, 0.1f);
+    }
 }

@@ -6,7 +6,8 @@ namespace PlayerCharacterComplex
     public partial class PlayerCharacterSuperStateJumpPad : PlayerCharacterSuperState
     {
 
-        Vector3 initialVelocity;
+        Vector3 initialVelocity,
+            horizontalSpeed;
         float fallDistanceFromJumpNet;
 
 
@@ -83,6 +84,8 @@ namespace PlayerCharacterComplex
             //  to be used for limiting movement
             initialVelocity = blackboard.Velocity;
 
+            horizontalSpeed = Vector3.Zero;
+
             //blackboard.ySpeed = blackboard.Velocity.Y;
             
             blackboard.startHeight = blackboard.GlobalPosition.Y;
@@ -136,10 +139,7 @@ namespace PlayerCharacterComplex
                 }
             }
 
-            // check horizontal speed
-            Vector3 horizontalSpeed = blackboard.Velocity;
-            horizontalSpeed.Y = 0;
-            bool hardHit = horizontalSpeed.Length() > blackboard.aimSpeed * 1.25f;
+            bool hardHit = horizontalSpeed.Length() > blackboard.speed;
 
             // hit something when using jump pad
             if(hardHit == true && blackboard.IsOnWall() && !blackboard.IsOnFloor())
@@ -147,6 +147,8 @@ namespace PlayerCharacterComplex
                 // cancel bow draw
                 blackboard.bow.CancelDraw();
                 blackboard.crosshairAnimation.Play("crosshair-reset");
+
+                blackboard.characterAudio.PlayJumpPadHitCancelSound();
 
                 if(blackboard.Velocity.Y >= 0.0)
                 {
@@ -160,6 +162,9 @@ namespace PlayerCharacterComplex
                 }                
             }
 
+            // get horizontal speed for next tic
+            horizontalSpeed = blackboard.Velocity;
+            horizontalSpeed.Y = 0;
 
             if(blackboard.IsOnFloor())
             {
